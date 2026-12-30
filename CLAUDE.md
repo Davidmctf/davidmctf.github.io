@@ -25,6 +25,7 @@ pnpm build                                          # production build (default 
 pnpm test --no-watch                                # all tests once
 pnpm test --no-watch --include src/app/app.spec.ts  # one file
 pnpm test --no-watch --filter "should render"       # by test name (regex)
+pnpm icons                                          # rebuild the icon font (start and build run it)
 pnpm format                                         # Prettier; there is no ESLint
 ```
 
@@ -49,6 +50,12 @@ Routing uses the hash strategy (GitHub Pages). In-page links use `routerLink` + 
 ### Translations
 
 Transloco loads `public/i18n/<lang>.json`; both languages are preloaded before the first render. Every key must exist in `es-MX.json` and `en-US.json`. The SFD page has its own files in `public/i18n/sfd/`, loaded by a route resolver (`sfd-texts.ts`); its lists are matched by position with the code in `sfd-samples.ts` and the constants of each section. `LanguageService` owns the active language, its localStorage key and the `lang` attribute of `<html>`.
+
+Each route's `title` is a key of `meta` in the translation files; `PageMetaStrategy` writes the page title and description from it. The preview of shared links is static, in `index.html` (`public/images/og.png`).
+
+### Icon fonts
+
+`src/assets/material-symbols.woff2` holds only the icons in use (the full font is 4 MB). `scripts/icon-font.mjs` generates it from the icon names it finds in `src/app`, so names must be written whole, never built by concatenation. After adding an icon while the dev server runs, run `pnpm icons`; commit the generated files. Only the brand icons (`fa-brands`) of Font Awesome are loaded.
 
 ### Theming
 

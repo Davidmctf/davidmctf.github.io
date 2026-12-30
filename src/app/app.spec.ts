@@ -1,15 +1,18 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { provideRouter, Router, TitleStrategy } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { translocoOptions } from '@infrastructure/config/translation.config';
 import { provideCoreFeature } from '@infrastructure/providers/core.providers';
+import { PageMetaStrategy } from '@presentation/store/page-meta.strategy';
 import { routes } from './app.routes';
+import en from '../../public/i18n/en-US.json';
+import es from '../../public/i18n/es-MX.json';
 
 const langs = {
-  'es-MX': { whatsapp: { message: 'Hola David' }, nav: { contact: 'Contacto' } },
-  'en-US': { whatsapp: { message: 'Hi David' }, nav: { contact: 'Contact' } },
+  'es-MX': { meta: es.meta, whatsapp: { message: 'Hola David' }, nav: { contact: 'Contacto' } },
+  'en-US': { meta: en.meta, whatsapp: { message: 'Hi David' }, nav: { contact: 'Contact' } },
 };
 
 describe('App shell', () => {
@@ -26,7 +29,12 @@ describe('App shell', () => {
           preloadLangs: true,
         }),
       ],
-      providers: [provideZonelessChangeDetection(), provideRouter(routes), provideCoreFeature()],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter(routes),
+        provideCoreFeature(),
+        { provide: TitleStrategy, useExisting: PageMetaStrategy },
+      ],
     });
     harness = await RouterTestingHarness.create('/');
     await harness.fixture.whenStable();
@@ -43,6 +51,19 @@ describe('App shell', () => {
     await harness.navigateByUrl(url);
     expect(TestBed.inject(Router).url).toBe('/');
     expect(page.querySelector('app-home')).toBeTruthy();
+  });
+
+  it('writes the title and description in the active language', async () => {
+    const description = () => document.querySelector<HTMLMetaElement>('meta[name=description]');
+    expect(document.title).toBe(es.meta.home.title);
+
+    await harness.navigateByUrl('/contacto');
+    await vi.waitFor(() => expect(document.title).toBe(es.meta.contact.title));
+    expect(description()?.content).toBe(es.meta.contact.description);
+
+    page.querySelector<HTMLButtonElement>('app-navbar button')!.click();
+    await vi.waitFor(() => expect(document.title).toBe(en.meta.contact.title));
+    expect(description()?.content).toBe(en.meta.contact.description);
   });
 
   it('opens the mobile menu and closes it with Escape', async () => {

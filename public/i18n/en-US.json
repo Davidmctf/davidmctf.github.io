@@ -1,4 +1,18 @@
 {
+  "meta": {
+    "home": {
+      "title": "David Muñoz Cruz | Full Stack Developer",
+      "description": "Full stack developer. Microservices, AI integration and modern web applications."
+    },
+    "contact": {
+      "title": "Contact | David Muñoz Cruz",
+      "description": "Write to me to talk about your project: contact form, WhatsApp and LinkedIn."
+    },
+    "sfd": {
+      "title": "SFD | David Muñoz Cruz",
+      "description": "Documentation of SFD (Syntax Functional Declarative), a language to define AI agents on several platforms."
+    }
+  },
   "nav": {
     "home": "Home",
     "aboutme": "About me",

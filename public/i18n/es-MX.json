@@ -1,4 +1,18 @@
 {
+  "meta": {
+    "home": {
+      "title": "David Muñoz Cruz | Full Stack Developer",
+      "description": "Desarrollador Full stack. Microservicios, integración de IA y aplicaciones web modernas."
+    },
+    "contact": {
+      "title": "Contacto | David Muñoz Cruz",
+      "description": "Escríbeme para platicar de tu proyecto: formulario de contacto, WhatsApp y LinkedIn."
+    },
+    "sfd": {
+      "title": "SFD | David Muñoz Cruz",
+      "description": "Documentación de SFD (Syntax Functional Declarative), un lenguaje para definir agentes de IA en varias plataformas."
+    }
+  },
   "nav": {
     "home": "Inicio",
     "aboutme": "Acerca de mí",

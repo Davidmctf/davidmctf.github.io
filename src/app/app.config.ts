@@ -4,6 +4,7 @@ import localeMx from '@angular/common/locales/es-MX';
 import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import {
   provideRouter,
+  TitleStrategy,
   withComponentInputBinding,
   withHashLocation,
   withInMemoryScrolling,
@@ -17,6 +18,7 @@ import {
   provideTranslationsPreload,
   translocoOptions,
 } from '@infrastructure/config/translation.config';
+import { PageMetaStrategy } from '@presentation/store/page-meta.strategy';
 import { provideCoreFeature } from '@infrastructure/providers/core.providers';
 
 registerLocaleData(localeMx, 'es');
@@ -37,6 +39,7 @@ export const appConfig: ApplicationConfig = {
       withRouterConfig({ paramsInheritanceStrategy: 'always', onSameUrlNavigation: 'reload' }),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
+    { provide: TitleStrategy, useExisting: PageMetaStrategy },
     { provide: LOCALE_ID, useValue: 'es-MX' },
   ],
 };

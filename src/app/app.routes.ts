@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Layout } from '@presentation/layouts/layout';
 import { sfdTextsResolver } from '@presentation/pages/sfd/sfd-texts';
 
+/** Each `title` is a key of `meta` in the translation files (see PageMetaStrategy). */
 export const routes: Routes = [
   {
     path: '',
@@ -11,18 +12,18 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         loadComponent: () => import('@presentation/pages/home/home').then((m) => m.Home),
-        title: 'David Muñoz Cruz | Full Stack Developer',
+        title: 'home',
       },
       {
         path: 'contacto',
         loadComponent: () => import('@presentation/pages/contact/contact').then((m) => m.Contact),
-        title: 'Contacto | David Muñoz Cruz',
+        title: 'contact',
       },
       {
         path: 'sfd-project',
         loadComponent: () => import('@presentation/pages/sfd/sfd').then((m) => m.Sfd),
         resolve: { texts: sfdTextsResolver },
-        title: 'SFD | David Muñoz Cruz',
+        title: 'sfd',
       },
     ],
   },

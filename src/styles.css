@@ -2,10 +2,8 @@
 @import 'tailwindcss-primeui';
 @import 'primeicons/primeicons.css';
 @import 'flag-icons/css/flag-icons.min.css';
-@import '@fortawesome/fontawesome-free/css/all.min.css';
-@import 'material-symbols/outlined.css';
-@import 'material-symbols/rounded.css';
-@import 'material-symbols/sharp.css';
+@import '@fortawesome/fontawesome-free/css/brands.min.css';
+@import './icons.css';
 
 @custom-variant dark (&:where(.app-dark, .app-dark *));
 
