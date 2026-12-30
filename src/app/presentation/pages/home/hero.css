@@ -1,0 +1,54 @@
+.blobs {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  mask-image: linear-gradient(black 60%, transparent);
+  pointer-events: none;
+}
+
+.blobs span {
+  position: absolute;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  background: rgb(from var(--p-primary-500) r g b / 0.16);
+  filter: blur(100px);
+  animation: blob 12s infinite ease-in-out;
+  animation-play-state: var(--motion, running);
+}
+
+.blobs span:nth-child(1) {
+  top: -6rem;
+  left: -6rem;
+}
+
+.blobs span:nth-child(2) {
+  top: 2rem;
+  right: -8rem;
+  animation-delay: -4s;
+}
+
+.blobs span:nth-child(3) {
+  bottom: -8rem;
+  left: 35%;
+  animation-delay: -8s;
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(60px, -60px) scale(1.15);
+  }
+  66% {
+    transform: translate(-40px, 50px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blobs span {
+    animation: none;
+  }
+}

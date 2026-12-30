@@ -19,12 +19,6 @@ html.app-dark {
 
 html,
 body {
-  overflow: hidden;
-  height: 100%;
-}
-
-html,
-body {
   min-height: 100vh;
   background-color: var(--p-surface-50);
   color: var(--p-surface-950);
@@ -34,4 +28,10 @@ html.app-dark,
 html.app-dark body {
   background-color: var(--p-surface-950);
   color: var(--p-surface-50);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

@@ -1,0 +1,80 @@
+<nav
+  class="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3 lg:flex-nowrap"
+  [attr.aria-label]="'nav.main' | transloco"
+>
+  <a
+    routerLink="/"
+    class="mr-auto flex items-center gap-3 rounded-lg text-lg font-bold"
+    [attr.aria-label]="'nav.goHome' | transloco"
+    (click)="open.set(false)"
+  >
+    <app-logo [size]="45" />
+    <span class="hidden sm:inline">David Muñoz Cruz</span>
+  </a>
+
+  <ul
+    id="main-menu"
+    class="order-last w-full flex-col gap-1 pt-2 lg:order-none lg:flex lg:w-auto lg:flex-row lg:pt-0"
+    [class.flex]="open()"
+    [class.hidden]="!open()"
+  >
+    @for (link of links; track link.label) {
+      <li>
+        <a
+          [routerLink]="link.path"
+          [fragment]="link.fragment"
+          routerLinkActive="text-primary-700! dark:text-primary-300! font-semibold"
+          [routerLinkActiveOptions]="activeMatch"
+          ariaCurrentWhenActive="page"
+          class="flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-surface-700 transition-colors hover:bg-surface-100 dark:text-surface-200 dark:hover:bg-surface-800"
+          (click)="open.set(false)"
+        >
+          <i [class]="link.icon" aria-hidden="true"></i>
+          {{ link.label | transloco }}
+        </a>
+      </li>
+    }
+  </ul>
+
+  <button
+    pButton
+    type="button"
+    [rounded]="true"
+    [outlined]="true"
+    class="gap-2 text-primary-700! dark:text-primary-300!"
+    [attr.aria-label]="'common.toggleLanguage' | transloco"
+    (click)="language.toggle()"
+  >
+    @if (language.currentLang() === 'es-MX') {
+      <span class="fi fi-us" aria-hidden="true"></span> EN
+    } @else {
+      <span class="fi fi-mx" aria-hidden="true"></span> ES
+    }
+  </button>
+  <button
+    pButton
+    type="button"
+    [rounded]="true"
+    [outlined]="true"
+    iconOnly
+    class="text-primary-700! dark:text-primary-300!"
+    [attr.aria-label]="'common.toggleTheme' | transloco"
+    (click)="theme.toggle()"
+  >
+    <i [class]="theme.isDark() ? 'pi pi-sun' : 'pi pi-moon'" aria-hidden="true"></i>
+  </button>
+  <button
+    pButton
+    type="button"
+    [rounded]="true"
+    [text]="true"
+    iconOnly
+    class="lg:hidden! text-primary-700! dark:text-primary-300!"
+    aria-controls="main-menu"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="'nav.menu' | transloco"
+    (click)="open.set(!open())"
+  >
+    <i [class]="open() ? 'pi pi-times' : 'pi pi-bars'" aria-hidden="true"></i>
+  </button>
+</nav>

@@ -1,0 +1,142 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "aboutme": "Acerca de mí",
+    "experience": "Experiencia",
+    "sfd": "SFD",
+    "contact": "Contacto",
+    "main": "Navegación principal",
+    "goHome": "David Muñoz Cruz, ir al inicio",
+    "menu": "Menú",
+    "skip": "Saltar al contenido"
+  },
+  "common": {
+    "toggleLanguage": "EN: cambiar a inglés",
+    "toggleTheme": "Cambiar tema",
+    "close": "Cerrar"
+  },
+  "home": {
+    "greeting": "¡Hola!",
+    "intro": "Mi nombre es David Muñoz Cruz. Soy desarrollador Full stack",
+    "contact": "Contáctame",
+    "stack": "Tecnologías con las que trabajo",
+    "pauseMotion": "Pausar animaciones",
+    "playMotion": "Reanudar animaciones"
+  },
+  "footer": {
+    "description": "Desarrollador Full stack. Microservicios, integración de IA y aplicaciones web modernas.",
+    "navigation": "Navegación",
+    "follow": "Sígueme",
+    "downloadCv": "Descargar CV",
+    "rights": "Todos los derechos reservados."
+  },
+  "whatsapp": {
+    "label": "Escríbeme por WhatsApp",
+    "message": "Hola David, vi tu portafolio y me gustaría platicar contigo."
+  },
+  "about": {
+    "title": "Acerca de mí",
+    "start": "Inicié mi carrera en 2021 como desarrollador freelance, aplicando mis conocimientos en proyectos pequeños y explorando tecnologías como Angular, Laravel y Node.js. Con el tiempo, fui especializándome en desarrollo full stack y la administración de infraestructuras en Docker y servidores Linux.",
+    "licorera": "Actualmente en Grupo Licorera del Sur como Full Stack Developer, doy soporte y evoluciono los sistemas internos del grupo: gestión de personal, planeación de producción integrada con SAP Business One y Power BI, y una aplicación de escritorio multiplataforma para imprimir etiquetas de almacén.",
+    "mobiik": "Anteriormente, en mobiik, trabajé con Angular y microservicios en .NET y Azure, desarrollé APIs REST con Azure Functions y App Services, integré agentes de IA y utilicé SQL Server con Entity Framework Core.",
+    "rocket": "En The Rocket Code, me especialicé en el desarrollo de aplicaciones web modernas, integraciones de herramientas de IA (Claude AI, Gemini, LangGraph) y soluciones de e-commerce escalables con NestJS, NextJS, React, Angular v18/v19 y Shopify para el sector asegurador y fintech.",
+    "blife": "También trabajé en BLIFE como Backend Developer, donde desarrollé microservicios en NestJS con NATS y GraphQL, implementé soluciones de firma digital con Flask y Python, y gestioné CI/CD con GitHub Actions y AWS.",
+    "midoc": "En MIDOCONLINE, lideré la refactorización completa del backend, migrándolo de Laravel 8 a Laravel 11, optimizando su arquitectura y mejorando significativamente el rendimiento.",
+    "skytex": "En SKYTEX MÉXICO, desarrollé soluciones empresariales como SkyFood, Skynet 2.0 y SkyInvoiceHub en Angular, y SkySecurityApp y SkyInspect en Laravel y Node.js, además de liderar la dockerización del backend y la gestión de servidores Ubuntu.",
+    "focus": "Mi enfoque actual está en arquitecturas de microservicios, integración de IA y DevOps, mientras sigo perfeccionando mis habilidades en tecnologías emergentes. En mi tiempo libre, me mantengo al día con las últimas tendencias tecnológicas y disfruto de mis pasatiempos, como jugar videojuegos y salir a pasear."
+  },
+  "skills": {
+    "title": "Habilidades",
+    "chartTitle": "Tecnologías por categoría y nivel",
+    "chartLabel": "Gráfica de barras con el número de tecnologías por categoría y nivel. Los datos son los mismos de las tarjetas de habilidades.",
+    "levels": {
+      "basic": "Básico",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado"
+    },
+    "categories": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "databases": "Bases de datos",
+      "cloud": "Cloud y DevOps",
+      "ai": "IA y Machine Learning",
+      "ecommerce": "E-commerce y CMS",
+      "mobile": "Mobile"
+    }
+  },
+  "experience": {
+    "title": "Experiencia",
+    "stack": "Tecnologías utilizadas",
+    "enlarge": "Ampliar captura",
+    "licorera": {
+      "role": "Full Stack Developer",
+      "area": "Sistemas internos • Producción y BI",
+      "period": "Marzo 2026 - Actualidad",
+      "description": "En Grupo Licorera del Sur, doy soporte y evoluciono múltiples módulos del ecosistema privado del grupo. Desarrollo el sistema de gestión de personal (incidencias de nómina, finiquitos, préstamos, documentos y vacaciones), una aplicación de escritorio multiplataforma para la impresión de etiquetas de almacén y un módulo versionado de planeación de producción integrado con SAP Business One y Power BI. También optimizo el entorno de desarrollo, corregí la API de SIOPEX para integraciones generales y genero dashboards de KPIs en Apache Superset y Power BI."
+    },
+    "mobiik": {
+      "role": "Full Stack Developer",
+      "area": "Angular y .NET Full-Stack • Microservicios e IA",
+      "period": "Septiembre 2025 - Febrero 2026",
+      "description": "En mobiik, mi función principal fue el desarrollo frontend con Angular, complementado con desarrollo full-stack utilizando arquitecturas de microservicios en .NET y Azure. Desarrollé APIs REST con Azure Functions y Azure App Services, integré agentes especializados con IA, e implementé soluciones con Azure SQL Server y Entity Framework Core. Desarrollé pruebas unitarias para componentes .NET y SQL Server, y trabajé colaborativamente con Azure DevOps y metodologías ágiles."
+    },
+    "rocket": {
+      "role": "Full Stack Developer",
+      "area": "Desarrollo de software con IA",
+      "period": "Marzo 2025 - Septiembre 2025",
+      "description": "En The Rocket Code, me especialicé en el desarrollo de aplicaciones web modernas, integraciones de herramientas de IA y soluciones de e-commerce escalables. Trabajé en proyectos que requerían arquitecturas complejas e integración de múltiples servicios, implementando herramientas con Claude AI, Gemini y LangGraph, desarrollando APIs con NestJS y creando interfaces con NextJS, React y Angular v18/v19. También me especialicé en desarrollo y administración de Shopify para aplicaciones del sector asegurador y fintech."
+    },
+    "blife": {
+      "role": "Backend Developer",
+      "area": "Desarrollo backend • Microservicios",
+      "period": "Septiembre 2024 - Marzo 2025",
+      "description": "En BLIFE, fui Backend Developer especializado en el desarrollo de microservicios utilizando NestJS, GraphQL y NATS para arquitectura distribuida. Desarrollé Blife-e-Signature con Flask y Python, implementé CI/CD con GitHub Actions y gestioné despliegues en AWS. Apliqué principios de Clean Code, SOLID y Clean Architecture para mantener aplicaciones escalables y eficientes.",
+      "screenshots": {
+        "app": "Tienda en línea de BLIFE",
+        "erp": "Acceso al ERP de BLIFE"
+      }
+    },
+    "midoc": {
+      "role": "Full Stack Developer",
+      "area": "Plataforma de telemedicina • Migración de Laravel",
+      "period": "Abril 2024 - Septiembre 2024",
+      "description": "En MIDOCONLINE, lideré la refactorización completa del backend, migrándolo de Laravel 8 a Laravel 11, optimizando su arquitectura y mejorando significativamente el rendimiento. Trabajé con MySQL y PostgreSQL, desarrollé ERPs internos con Angular e interfaces públicas con React, utilizando Laravel Blade y gestionando la infraestructura con Docker en AWS.",
+      "screenshots": {
+        "home": "Página de inicio de MIDOCONLINE"
+      }
+    },
+    "skytex": {
+      "role": "Full Stack Developer",
+      "area": "Industria textil • Transformación digital",
+      "period": "Enero 2022 - Abril 2024",
+      "description": "En SKYTEX, desarrollé aplicaciones web y móviles para optimización de procesos de producción textil, liderando proyectos de digitalización industrial. Desarrollé el ERP interno (Skynet 2.0) y el portal de facturación (SkyInvoiceHub), migré la app de logística a Kotlin con Jetpack Compose y MVVM, e implementé control de accesos con WebSockets. También lideré la dockerización del backend y la gestión de servidores Ubuntu con Apache y NGINX.",
+      "screenshots": {
+        "skynet": "ERP Skynet 2.0",
+        "invoicehub": "Portal de proveedores SkyInvoiceHub",
+        "login": "Inicio de sesión de Skynet"
+      }
+    },
+    "veterinaria": {
+      "role": "Full Stack Developer",
+      "area": "Freelance • Punto de venta",
+      "period": "Enero 2021 - Enero 2022",
+      "description": "Experiencia como freelance en el desarrollo de un sistema integral de punto de venta e inventario, utilizando Laravel como framework principal y aprovechando servicios en la nube para garantizar la escalabilidad y disponibilidad del producto. Estuve encargado de diseñar, desarrollar y desplegar soluciones personalizadas, adaptadas a las necesidades específicas del cliente.",
+      "screenshots": {
+        "login": "Inicio de sesión del sistema de Veterinaria Contla"
+      }
+    }
+  },
+  "education": {
+    "title": "Estudios",
+    "degree": "Ingeniería en TI",
+    "languages": "Idiomas",
+    "spanish": "Español",
+    "english": "Inglés",
+    "native": "Nativo"
+  },
+  "cta": {
+    "title": "¿Tienes un proyecto o una vacante?",
+    "subtitle": "Cuéntame qué necesitas y platicamos sobre cómo puedo ayudarte.",
+    "form": "Enviar un mensaje"
+  }
+}

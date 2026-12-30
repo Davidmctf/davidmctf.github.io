@@ -1,0 +1,82 @@
+<!-- Always dark, whatever the theme -->
+<footer class="bg-slate-900 text-sm text-slate-300">
+  <div class="mx-auto max-w-7xl px-6 pt-16 pb-24 md:pb-10">
+    <div class="grid gap-10 text-center md:grid-cols-12 md:text-left">
+      <div class="md:col-span-5">
+        <a
+          routerLink="/"
+          class="mb-6 inline-flex items-center gap-3 text-xl font-bold text-white"
+          [attr.aria-label]="'nav.goHome' | transloco"
+        >
+          <app-logo [size]="44" color="var(--p-primary-400)" />
+          David Muñoz Cruz
+        </a>
+        <p class="mx-auto max-w-xs md:mx-0">{{ 'footer.description' | transloco }}</p>
+      </div>
+
+      <nav class="md:col-span-3" [attr.aria-label]="'footer.navigation' | transloco">
+        <h2 class="mb-4 font-semibold text-white">{{ 'footer.navigation' | transloco }}</h2>
+        <ul class="flex flex-col gap-3">
+          @for (link of links; track link.label) {
+            <li>
+              <a
+                [routerLink]="link.path"
+                [fragment]="link.fragment"
+                class="transition-colors hover:text-primary-400"
+                >{{ link.label | transloco }}</a
+              >
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="md:col-span-4">
+        <h2 class="mb-4 font-semibold text-white">{{ 'footer.follow' | transloco }}</h2>
+        <ul class="mb-6 flex justify-center gap-5 text-2xl md:justify-start">
+          <li>
+            <a
+              [href]="contact.linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              class="transition-colors hover:text-primary-400"
+              ><i class="fa-brands fa-linkedin" aria-hidden="true"></i
+            ></a>
+          </li>
+          <li>
+            <a
+              [href]="contact.github"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              class="transition-colors hover:text-primary-400"
+              ><i class="fa-brands fa-github" aria-hidden="true"></i
+            ></a>
+          </li>
+          <li>
+            <a
+              [href]="whatsappLink('whatsapp.message' | transloco)"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              class="transition-colors hover:text-primary-400"
+              ><i class="fa-brands fa-whatsapp" aria-hidden="true"></i
+            ></a>
+          </li>
+        </ul>
+        <a
+          [href]="contact.cv"
+          download="David_Munoz_Cruz_CV.pdf"
+          class="inline-flex items-center gap-2 rounded-full border border-primary-400 px-4 py-2 font-medium text-primary-300 transition-colors hover:bg-primary-400 hover:text-slate-900"
+        >
+          <i class="pi pi-download" aria-hidden="true"></i>
+          {{ 'footer.downloadCv' | transloco }}
+        </a>
+      </div>
+    </div>
+
+    <p class="mt-12 border-t border-slate-700 pt-8 text-center md:text-left">
+      © {{ year }} David Muñoz Cruz. {{ 'footer.rights' | transloco }}
+    </p>
+  </div>
+</footer>

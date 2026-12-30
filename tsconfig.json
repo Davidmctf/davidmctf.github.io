@@ -8,7 +8,9 @@
       "@app/*": ["src/app/*"],
       "@core/*": ["src/app/core/*"],
       "@shared/*": ["src/app/shared/*"],
-      "@modules/*": ["src/app/modules/*"],
+      "@data/*": ["src/app/data/*"],
+      "@infrastructure/*": ["src/app/infrastructure/*"],
+      "@presentation/*": ["src/app/presentation/*"],
       "@env/*": ["src/environments/*"]
     },
     "ignoreDeprecations": "6.0",

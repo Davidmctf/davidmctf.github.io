@@ -1,0 +1,156 @@
+:host {
+  --scale: 1;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+span {
+  position: absolute;
+  width: calc(var(--size) * var(--scale));
+  height: calc(var(--size) * var(--scale));
+  border-radius: 20%;
+  background: linear-gradient(
+    to bottom left,
+    var(--p-primary-400),
+    var(--p-primary-600),
+    var(--p-primary-400)
+  );
+  animation: sway var(--time) infinite;
+  animation-play-state: var(--motion, running);
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+.s1 {
+  --size: 300px;
+  --time: 4s;
+  top: -21%;
+  left: 3%;
+  opacity: 0.5;
+}
+.s2 {
+  --size: 400px;
+  --time: 6s;
+  top: -12%;
+  right: -5%;
+  opacity: 0.4;
+}
+.s3 {
+  --size: 200px;
+  --time: 5s;
+  bottom: 0;
+  left: -5%;
+  opacity: 0.1;
+}
+.s4 {
+  --size: 100px;
+  --time: 10s;
+  top: 70%;
+  right: 27%;
+  opacity: 0.9;
+}
+.s5 {
+  --size: 250px;
+  --time: 6s;
+  bottom: 29%;
+  left: 32%;
+  opacity: 0.1;
+}
+.s6 {
+  --size: 80px;
+  --time: 9s;
+  top: 35%;
+  left: 10%;
+  opacity: 0.8;
+}
+.s7 {
+  --size: 300px;
+  --time: 3s;
+  right: 10px;
+  bottom: 0;
+  opacity: 0.3;
+}
+.s8 {
+  --size: 110px;
+  --time: 3s;
+  right: 10px;
+  bottom: 0;
+  opacity: 0.1;
+}
+.s9 {
+  --size: 300px;
+  --time: 4s;
+  top: 2%;
+  left: 10%;
+  opacity: 0.5;
+}
+
+.mobiik {
+  --size: 180px;
+  --time: 7s;
+  top: 25%;
+  right: 15%;
+  opacity: 0.3;
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+}
+.rocket {
+  --size: 150px;
+  --time: 5s;
+  bottom: 35%;
+  left: 20%;
+  opacity: 0.25;
+  background: linear-gradient(135deg, #050e2a, #a6f674);
+}
+.blife {
+  --size: 120px;
+  --time: 8s;
+  right: 30%;
+  bottom: 20%;
+  opacity: 0.35;
+  background: #00cbf0;
+}
+.midoc {
+  --size: 160px;
+  --time: 6s;
+  top: 50%;
+  left: 5%;
+  opacity: 0.28;
+  background: linear-gradient(135deg, #0d8ef2, #34e8e3);
+}
+.skytex {
+  --size: 140px;
+  --time: 9s;
+  top: 60%;
+  right: 8%;
+  opacity: 0.32;
+  background: linear-gradient(135deg, #017937, #2dce89);
+}
+
+@media (max-width: 768px) {
+  :host {
+    --scale: 0.55;
+  }
+  .s4,
+  .s5,
+  .rocket,
+  .blife {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  span {
+    animation: none;
+  }
+}

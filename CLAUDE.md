@@ -1,58 +1,59 @@
-You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
+# CLAUDE.md
 
-## TypeScript Best Practices
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-- Use strict type checking
-- Prefer type inference when the type is obvious
-- Avoid the `any` type; use `unknown` when type is uncertain
+@AGENTS.md
 
-## Angular Best Practices
+`AGENTS.md` (imported above) holds the Angular/TypeScript coding rules. This file covers commands and architecture only; don't duplicate the rules here.
 
-- Always use standalone components over NgModules
-- Must NOT set `standalone: true` inside Angular decorators. It's the default in Angular v20+.
-- Do NOT set `changeDetection: ChangeDetectionStrategy.OnPush` explicitly. `OnPush` is the default in Angular v22+.
-- Use signals for state management
-- Implement lazy loading for feature routes
-- Do NOT use the `@HostBinding` and `@HostListener` decorators. Put host bindings inside the `host` object of the `@Component` or `@Directive` decorator instead
-- Use `NgOptimizedImage` for all static images.
-  - `NgOptimizedImage` does not work for inline base64 images.
+## Project
 
-## Accessibility Requirements
+New version of the owner's personal portfolio: Angular 22, PrimeNG 22, Tailwind 4, Transloco, Vitest. UI text is Spanish first (`es-MX`), with `en-US` as the second language.
 
-- It MUST pass all AXE checks.
-- It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
+Sibling directories are useful references and are separate repositories:
 
-## Components
+- `../mjodlanding`: same stack and same folder layout, already built out. Look there first for a working example of a repository port, use case, provider wiring or Transloco setup.
+- `../davidmctf.github.io` (Angular 20) and `../portafolio-vue`: previous portfolios, the source for content (projects, CV, images).
 
-- Keep components small and focused on a single responsibility
-- Use `input()` and `output()` functions instead of decorators
-- Use `model()` for two-way bound properties with `[(prop)]` syntax instead of pairing `input()` with `output()`
-- Use `computed()` for derived state
-- Use `linkedSignal()` for state derived from multiple reactive sources that must stay synchronized
-- Prefer inline templates for small components
-- Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation
-- When not using Signal Forms, prefer Reactive forms instead of Template-driven ones
-- Do NOT use `ngClass`, use `class` bindings instead
-- Do NOT use `ngStyle`, use `style` bindings instead
-- Do NOT import `CommonModule`, import only the directives and pipes the template uses, such as `AsyncPipe` or `DatePipe`
-- When using external templates/styles, use paths relative to the component TS file.
+## Commands
 
-## State Management
+Use pnpm (set in `angular.json`).
 
-- Use signals for local component state
-- Use `computed()` for derived state
-- Keep state transformations pure and predictable
-- Do NOT use `mutate` on signals, use `update` or `set` instead
+```bash
+pnpm start                                          # dev server, http://localhost:4200
+pnpm build                                          # production build (default configuration)
+pnpm test --no-watch                                # all tests once
+pnpm test --no-watch --include src/app/app.spec.ts  # one file
+pnpm test --no-watch --filter "should render"       # by test name (regex)
+pnpm format                                         # Prettier; there is no ESLint
+```
 
-## Templates
+Husky runs lint-staged (Prettier) on commit and `format:check && build && test` on push. The README's `ng e2e` does not work: no e2e framework is installed.
 
-- Keep templates simple and avoid complex logic
-- Use native control flow (`@if`, `@for`, `@switch`) instead of `*ngIf`, `*ngFor`, `*ngSwitch`
-- Use the async pipe to handle observables
-- Do not assume globals like (`new Date()`) are available.
+## Architecture
 
-## Services
+Clean Architecture, guideline A (layer-first) of `../Clean_Architecture_FrontEnd.md`. Layers under `src/app/`, dependencies pointing inward to `core/`; each has a path alias (`@core/*`, `@data/*`, ...):
 
-- Design services around a single responsibility
-- Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
-- Use the `inject()` function instead of constructor injection
+- `core/`: `models`, `repositories` (ports: abstract classes used as DI tokens) and `usecases`. Add a use case only when it holds logic; no pass-through use cases.
+- `data/repositories/`: implementations of the ports.
+- `infrastructure/`: app-wide setup (PrimeNG, Transloco, WhatsApp, providers).
+- `presentation/`: `layouts`, `pages` (lazy loaded from `app.routes.ts`), `components` and `store` (signal state: theme, language).
+- `shared/`: components and utilities with no knowledge of a page.
+
+Bind ports to implementations, and register use cases, in `provideCoreFeature()` (`infrastructure/providers/core.providers.ts`).
+
+Routing uses the hash strategy (GitHub Pages). In-page links use `routerLink` + `fragment`; a plain `href="#id"` would change the route. Unknown URLs, including those of the previous site, redirect to home.
+
+`<app-moving-squares>` draws the animated background of a section. Its parent must be `relative isolate`.
+
+### Translations
+
+Transloco loads `public/i18n/<lang>.json`; both languages are preloaded before the first render. Every key must exist in `es-MX.json` and `en-US.json`. `LanguageService` owns the active language, its localStorage key and the `lang` attribute of `<html>`.
+
+### Theming
+
+- Dark mode is the `app-dark` class on `<html>`. Three places must agree on it: `darkModeSelector` in `prime-ng.config.ts`, `@custom-variant dark` in `styles.css`, and `ThemeService`.
+- The inline script in `index.html` sets the class before Angular starts, to avoid a flash. It reads the same `portafolio-theme` localStorage key as `ThemeService`; change both together.
+- PrimeNG styles sit in the `primeng` CSS layer, ordered before `utilities`, so Tailwind classes override PrimeNG components.
+- Colors come from the PrimeNG preset (cyan primary, slate surfaces). Use `tailwindcss-primeui` classes such as `bg-surface-50` or the `--p-*` variables, not hardcoded colors.
+- Do not change the PrimeNG theme preset. Solve contrast per element with Tailwind classes, e.g. `text-primary-700! dark:text-primary-300!`: the default primary color fails WCAG AA on white, so every outlined, text or filled PrimeNG button needs checking in light mode.
