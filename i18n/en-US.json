@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "home": {
+      "title": "David Muñoz Cruz | Full Stack Developer",
+      "description": "Full stack developer. Microservices, AI integration and modern web applications."
+    },
+    "contact": {
+      "title": "Contact | David Muñoz Cruz",
+      "description": "Write to me to talk about your project: contact form, WhatsApp and LinkedIn."
+    },
+    "sfd": {
+      "title": "SFD | David Muñoz Cruz",
+      "description": "Documentation of SFD (Syntax Functional Declarative), a language to define AI agents on several platforms."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "aboutme": "About me",
+    "experience": "Experience",
+    "sfd": "SFD",
+    "contact": "Contact",
+    "main": "Main navigation",
+    "goHome": "David Muñoz Cruz, go to home",
+    "menu": "Menu",
+    "skip": "Skip to content"
+  },
+  "common": {
+    "toggleLanguage": "ES: switch to Spanish",
+    "toggleTheme": "Toggle theme",
+    "close": "Close"
+  },
+  "home": {
+    "greeting": "Hello!",
+    "intro": "My name is David Muñoz Cruz. I am a Full stack developer",
+    "contact": "Contact me",
+    "stack": "Technologies I work with",
+    "pauseMotion": "Pause animations",
+    "playMotion": "Resume animations"
+  },
+  "footer": {
+    "description": "Full stack developer. Microservices, AI integration and modern web applications.",
+    "navigation": "Navigation",
+    "follow": "Follow me",
+    "downloadCv": "Download CV (Spanish)",
+    "rights": "All rights reserved."
+  },
+  "whatsapp": {
+    "label": "Message me on WhatsApp",
+    "message": "Hi David, I saw your portfolio and would like to talk with you."
+  },
+  "about": {
+    "title": "About me",
+    "start": "I started my career in 2021 as a freelance developer, applying my knowledge to small projects and exploring technologies such as Angular, Laravel and Node.js. Over time, I specialized in full stack development and infrastructure administration in Docker and Linux servers.",
+    "licorera": "Currently at Grupo Licorera del Sur as Full Stack Developer, I support and evolve the group's internal systems: personnel management, production planning integrated with SAP Business One and Power BI, and a cross-platform desktop application for printing warehouse labels.",
+    "mobiik": "Previously, at mobiik, I worked with Angular and microservices in .NET and Azure, developed REST APIs with Azure Functions and App Services, integrated AI agents, and used SQL Server with Entity Framework Core.",
+    "rocket": "At The Rocket Code, I specialized in developing modern web applications, AI tool integrations (Claude AI, Gemini, LangGraph) and scalable e-commerce solutions with NestJS, NextJS, React, Angular v18/v19 and Shopify for the insurance and fintech sector.",
+    "blife": "I also worked at BLIFE as a Backend Developer, where I developed microservices in NestJS with NATS and GraphQL, implemented digital signature solutions with Flask and Python, and managed CI/CD with GitHub Actions and AWS.",
+    "midoc": "At MIDOCONLINE, I led the complete backend refactoring, migrating it from Laravel 8 to Laravel 11, optimizing its architecture and significantly improving performance.",
+    "skytex": "At SKYTEX MÉXICO, I developed business solutions such as SkyFood, Skynet 2.0 and SkyInvoiceHub in Angular, and SkySecurityApp and SkyInspect in Laravel and Node.js, in addition to leading backend dockerization and Ubuntu server management.",
+    "focus": "My current focus is on microservice architectures, AI integration and DevOps, while I continue to hone my skills in emerging technologies. In my free time, I keep up with the latest technology trends and enjoy my hobbies, such as playing video games and going for walks."
+  },
+  "skills": {
+    "title": "Skills",
+    "chartTitle": "Technologies by category and level",
+    "chartLabel": "Bar chart with the number of technologies by category and level. The data is the same as in the skill cards.",
+    "levels": {
+      "basic": "Basic",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "categories": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "databases": "Databases",
+      "cloud": "Cloud & DevOps",
+      "ai": "AI & Machine Learning",
+      "ecommerce": "E-commerce & CMS",
+      "mobile": "Mobile"
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "stack": "Technologies used",
+    "enlarge": "Enlarge screenshot",
+    "licorera": {
+      "role": "Full Stack Developer",
+      "area": "Internal systems • Production & BI",
+      "period": "March 2026 - Present",
+      "description": "At Grupo Licorera del Sur, I support and evolve multiple modules of the group's private ecosystem. I develop the personnel management system (payroll incidents, severance, loans, documents and vacations), a cross-platform desktop application for printing warehouse labels, and a versioned production planning module integrated with SAP Business One and Power BI. I also optimize the development environment, fixed the SIOPEX API for general integrations, and build KPI dashboards in Apache Superset and Power BI."
+    },
+    "mobiik": {
+      "role": "Full Stack Developer",
+      "area": "Angular & .NET Full-Stack • Microservices & AI",
+      "period": "September 2025 - February 2026",
+      "description": "At mobiik, my primary role was frontend development with Angular, complemented with full-stack development using microservices architectures in .NET and Azure. I developed REST APIs with Azure Functions and Azure App Services, integrated specialized AI agents, and implemented solutions with Azure SQL Server and Entity Framework Core. I developed unit tests for .NET components and SQL Server, and worked collaboratively with Azure DevOps and agile methodologies."
+    },
+    "rocket": {
+      "role": "Full Stack Developer",
+      "area": "AI Software Development",
+      "period": "March 2025 - September 2025",
+      "description": "At The Rocket Code, I specialized in developing modern web applications, AI tool integrations and scalable e-commerce solutions. I worked on projects that required complex architectures and integration of multiple services, implementing tools with Claude AI, Gemini and LangGraph, developing APIs with NestJS and creating interfaces with NextJS, React and Angular v18/v19. I also specialized in Shopify development and administration for insurance and fintech sector applications."
+    },
+    "blife": {
+      "role": "Backend Developer",
+      "area": "Backend Development • Microservices",
+      "period": "September 2024 - March 2025",
+      "description": "At BLIFE, I was a Backend Developer specialized in developing microservices using NestJS, GraphQL, and NATS for distributed architecture. I developed Blife-e-Signature with Flask and Python, implemented CI/CD with GitHub Actions and managed deployments on AWS. I applied Clean Code, SOLID and Clean Architecture principles to maintain scalable and efficient applications.",
+      "screenshots": {
+        "app": "BLIFE online store",
+        "erp": "BLIFE ERP sign-in"
+      }
+    },
+    "midoc": {
+      "role": "Full Stack Developer",
+      "area": "Telemedicine Platform • Laravel Migration",
+      "period": "April 2024 - September 2024",
+      "description": "At MIDOCONLINE, I led the complete backend refactoring, migrating it from Laravel 8 to Laravel 11, optimizing its architecture and significantly improving performance. I worked with MySQL and PostgreSQL, developed internal ERPs with Angular and public interfaces with React, using Laravel Blade and managing infrastructure with Docker on AWS.",
+      "screenshots": {
+        "home": "MIDOCONLINE home page"
+      }
+    },
+    "skytex": {
+      "role": "Full Stack Developer",
+      "area": "Textile Industry • Digital Transformation",
+      "period": "January 2022 - April 2024",
+      "description": "At SKYTEX, I developed web and mobile applications for textile production process optimization, leading industrial digitalization projects. I developed the internal ERP (Skynet 2.0) and billing portal (SkyInvoiceHub), migrated the logistics app to Kotlin with Jetpack Compose and MVVM, and implemented access control with WebSockets. I also led backend dockerization and Ubuntu server management with Apache and NGINX.",
+      "screenshots": {
+        "skynet": "Skynet 2.0 ERP",
+        "invoicehub": "SkyInvoiceHub supplier portal",
+        "login": "Skynet sign-in"
+      }
+    },
+    "veterinaria": {
+      "role": "Full Stack Developer",
+      "area": "Freelance • Point of Sale",
+      "period": "January 2021 - January 2022",
+      "description": "Freelance experience in developing a comprehensive point of sale and inventory system, using Laravel as the main framework and leveraging cloud services to ensure product scalability and availability. I was responsible for designing, developing and deploying customized solutions, adapted to the specific needs of the client.",
+      "screenshots": {
+        "login": "Veterinaria Contla system sign-in"
+      }
+    }
+  },
+  "education": {
+    "title": "Studies",
+    "degree": "IT Engineering",
+    "languages": "Languages",
+    "spanish": "Spanish",
+    "english": "English",
+    "native": "Native"
+  },
+  "cta": {
+    "title": "Do you have a project or an open position?",
+    "subtitle": "Tell me what you need and let's talk about how I can help.",
+    "form": "Send a message"
+  },
+  "contact": {
+    "title": "Let's talk",
+    "subtitle": "Do you have a job opening, a project or an idea? Write to me and I'll reply as soon as I can.",
+    "channels": "You can also find me on",
+    "email": "Email",
+    "fields": {
+      "name": "Name",
+      "email": "Email address",
+      "country": "Country code",
+      "phone": "Phone (optional)",
+      "company": "Company (optional)",
+      "interest": "Reason",
+      "message": "Message"
+    },
+    "interests": {
+      "job": "Job opening",
+      "freelance": "Freelance project",
+      "consulting": "Consulting",
+      "other": "Other"
+    },
+    "errors": {
+      "name": "Enter your name, with at least 2 letters.",
+      "email": "Enter a valid email address, for example name@email.com.",
+      "phone": "The phone number must have 9 or 10 digits.",
+      "interest": "Choose a reason.",
+      "message": "Tell me a bit more: at least 20 characters."
+    },
+    "submit": "Send message",
+    "sending": "Sending…",
+    "toast": {
+      "successTitle": "Message sent!",
+      "successDetail": "Thanks for writing. I'll reply soon.",
+      "errorTitle": "Your message could not be sent",
+      "errorDetail": "Try again or write to me on WhatsApp. Your text is still in the form."
+    }
+  }
+}
