@@ -37,7 +37,7 @@ Clean Architecture, guideline A (layer-first) of `../Clean_Architecture_FrontEnd
 - `core/`: `models`, `repositories` (ports: abstract classes used as DI tokens) and `usecases`. Add a use case only when it holds logic; no pass-through use cases.
 - `data/repositories/`: implementations of the ports.
 - `infrastructure/`: app-wide setup (PrimeNG, Transloco, WhatsApp, providers).
-- `presentation/`: `layouts`, `pages` (lazy loaded from `app.routes.ts`), `components` and `store` (signal state: theme, language).
+- `presentation/`: `layouts`, `pages` (lazy loaded from `app.routes.ts`), `components` and `store` (signal state: theme, language, contact).
 - `shared/`: components and utilities with no knowledge of a page.
 
 Bind ports to implementations, and register use cases, in `provideCoreFeature()` (`infrastructure/providers/core.providers.ts`).

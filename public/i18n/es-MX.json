@@ -138,5 +138,41 @@
     "title": "¿Tienes un proyecto o una vacante?",
     "subtitle": "Cuéntame qué necesitas y platicamos sobre cómo puedo ayudarte.",
     "form": "Enviar un mensaje"
+  },
+  "contact": {
+    "title": "Platiquemos",
+    "subtitle": "¿Tienes una vacante, un proyecto o una idea? Escríbeme y te respondo lo antes posible.",
+    "channels": "También me encuentras en",
+    "email": "Correo",
+    "fields": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "country": "Clave de país",
+      "phone": "Teléfono (opcional)",
+      "company": "Empresa (opcional)",
+      "interest": "Motivo",
+      "message": "Mensaje"
+    },
+    "interests": {
+      "job": "Vacante",
+      "freelance": "Proyecto freelance",
+      "consulting": "Consultoría",
+      "other": "Otro"
+    },
+    "errors": {
+      "name": "Escribe tu nombre, con al menos 2 letras.",
+      "email": "Escribe un correo válido, por ejemplo nombre@correo.com.",
+      "phone": "El teléfono debe tener 9 o 10 dígitos.",
+      "interest": "Elige un motivo.",
+      "message": "Cuéntame un poco más: mínimo 20 caracteres."
+    },
+    "submit": "Enviar mensaje",
+    "sending": "Enviando…",
+    "toast": {
+      "successTitle": "¡Mensaje enviado!",
+      "successDetail": "Gracias por escribirme. Te respondo pronto.",
+      "errorTitle": "No se pudo enviar tu mensaje",
+      "errorDetail": "Inténtalo de nuevo o escríbeme por WhatsApp. Tu texto sigue en el formulario."
+    }
   }
 }

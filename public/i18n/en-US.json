@@ -138,5 +138,41 @@
     "title": "Do you have a project or an open position?",
     "subtitle": "Tell me what you need and let's talk about how I can help.",
     "form": "Send a message"
+  },
+  "contact": {
+    "title": "Let's talk",
+    "subtitle": "Do you have a job opening, a project or an idea? Write to me and I'll reply as soon as I can.",
+    "channels": "You can also find me on",
+    "email": "Email",
+    "fields": {
+      "name": "Name",
+      "email": "Email address",
+      "country": "Country code",
+      "phone": "Phone (optional)",
+      "company": "Company (optional)",
+      "interest": "Reason",
+      "message": "Message"
+    },
+    "interests": {
+      "job": "Job opening",
+      "freelance": "Freelance project",
+      "consulting": "Consulting",
+      "other": "Other"
+    },
+    "errors": {
+      "name": "Enter your name, with at least 2 letters.",
+      "email": "Enter a valid email address, for example name@email.com.",
+      "phone": "The phone number must have 9 or 10 digits.",
+      "interest": "Choose a reason.",
+      "message": "Tell me a bit more: at least 20 characters."
+    },
+    "submit": "Send message",
+    "sending": "Sending…",
+    "toast": {
+      "successTitle": "Message sent!",
+      "successDetail": "Thanks for writing. I'll reply soon.",
+      "errorTitle": "Your message could not be sent",
+      "errorDetail": "Try again or write to me on WhatsApp. Your text is still in the form."
+    }
   }
 }
