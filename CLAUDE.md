@@ -48,7 +48,7 @@ Routing uses the hash strategy (GitHub Pages). In-page links use `routerLink` + 
 
 ### Translations
 
-Transloco loads `public/i18n/<lang>.json`; both languages are preloaded before the first render. Every key must exist in `es-MX.json` and `en-US.json`. `LanguageService` owns the active language, its localStorage key and the `lang` attribute of `<html>`.
+Transloco loads `public/i18n/<lang>.json`; both languages are preloaded before the first render. Every key must exist in `es-MX.json` and `en-US.json`. The SFD page has its own files in `public/i18n/sfd/`, loaded by a route resolver (`sfd-texts.ts`); its lists are matched by position with the code in `sfd-samples.ts` and the constants of each section. `LanguageService` owns the active language, its localStorage key and the `lang` attribute of `<html>`.
 
 ### Theming
 

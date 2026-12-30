@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Layout } from '@presentation/layouts/layout';
+import { sfdTextsResolver } from '@presentation/pages/sfd/sfd-texts';
 
 export const routes: Routes = [
   {
@@ -20,6 +21,7 @@ export const routes: Routes = [
       {
         path: 'sfd-project',
         loadComponent: () => import('@presentation/pages/sfd/sfd').then((m) => m.Sfd),
+        resolve: { texts: sfdTextsResolver },
         title: 'SFD | David Muñoz Cruz',
       },
     ],

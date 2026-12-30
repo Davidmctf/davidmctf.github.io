@@ -1,0 +1,426 @@
+{
+  "page": {
+    "title": "Documentación SFD v3.1",
+    "subtitle": "Syntax Functional Declarative - Lenguaje para agentes IA multi-plataforma",
+    "start": "Empezar por el ejemplo",
+    "stats": [
+      {
+        "value": "40%",
+        "label": "menos tokens en promedio"
+      },
+      {
+        "value": "96%",
+        "label": "de contexto conservado entre sesiones"
+      },
+      {
+        "value": "5",
+        "label": "plataformas compatibles"
+      }
+    ]
+  },
+  "common": {
+    "code": "Código",
+    "copied": "Contenido copiado al portapapeles",
+    "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo a mano.",
+    "download": "Descargar archivo",
+    "copy": "Copiar al portapapeles",
+    "copyCode": "Copiar código"
+  },
+  "introExample": {
+    "title": "Ejemplo Introductorio del SFD",
+    "description": "Un ejemplo práctico de cómo el SFD transforma el desarrollo con agentes",
+    "exampleTitle": "Ejemplo Práctico",
+    "benefitsTitle": "Beneficios Inmediatos",
+    "benefits": [
+      "<b>Análisis paralelo:</b> Las 3 tareas se ejecutan simultáneamente",
+      "<b>Dependencias claras:</b> Report solo se genera después de completar todas las tareas",
+      "<b>Contexto persistente:</b> Resultados se guardan en SQLite automáticamente",
+      "<b>Eficiencia de tokens:</b> 40% menos costo que prompts tradicionales"
+    ]
+  },
+  "introduction": {
+    "title": "Introducción y Justificación del SFD",
+    "definitionTitle": "¿Qué es el SFD?",
+    "definition": [
+      "El Syntax Functional Declarative (SFD) es un lenguaje de configuración markdown optimizado para el consumo de LLMs, específicamente diseñado para agentes Claude Code, comandos, skills y hooks. Es un estándar que combina la legibilidad del markdown con la eficiencia de token de formatos optimizados para IA.",
+      "<b>Evolución del Sistema</b>: La historia de SFD comenzó con adaptaciones específicas para cada plataforma (p. ej., Copilot y Claude) para validar la portabilidad y el rendimiento de la sintaxis declarativa.",
+      "Hoy, esas adaptaciones se entienden como etapas de transición hacia una estandarización más amplia. Aunque cada modelo puede requerir variaciones de sintaxis para optimizar APIs y runtimes, el núcleo SFD sigue siendo un contrato de alto nivel: definir agentes, sus roles, sus flujos y su estado de manera portable.",
+      "En lugar de depender de una única configuración de plataforma, el desarrollo futuro apunta a una capa de abstracción más universal (LangGraph, MCP, etc.) que permita desplegar la misma definición SFD en diferentes entornos con transformaciones mínimas."
+    ],
+    "purpose": "Crear agentes, comandos, skills y workflows que sean eficientes en tokens, legibles para humanos, y optimizados para integración universal con cualquier entorno de desarrollo.",
+    "justificationTitle": "¿Por qué el SFD es necesario?",
+    "problemsTitle": "Problemas Actuales",
+    "problems": [
+      "Formatos tradicionales (JSON/XML) consumen demasiados tokens",
+      "Prompts manuales pierden contexto entre sesiones",
+      "Dificultad para coordinar múltiples agentes",
+      "Falta de estandarización en workflows de IA",
+      "Equipos mixtos no pueden trabajar eficientemente juntos"
+    ],
+    "solutionsTitle": "Soluciones SFD",
+    "solutions": [
+      "Sintaxis declarativa reduce tokens en 35-45%",
+      "Persistencia SQLite mantiene contexto perfecto",
+      "Coordinación automática de agentes multi-paralelo",
+      "Estándar universal para todos los entornos de desarrollo",
+      "Equipos mixtos trabajan en perfecta sincronía"
+    ],
+    "advantagesTitle": "Ventajas Clave de SFD",
+    "advantages": [
+      "Reducción de 35% en costos de tokens vs formatos tradicionales",
+      "96% de precisión en parsing por LLMs",
+      "Sintaxis clara y legible para humanos",
+      "Integración nativa con Claude Code, Copilot, Cursor, VS Code",
+      "Soporte completo para workflows complejos con dependencias y paralelismo",
+      "Framework agnóstico pero optimizado para entornos mixtos",
+      "Ejecución automática de comandos (bash, python, sqlite3) desde agentes",
+      "Persistencia de contexto en SQLite para continuidad entre sesiones",
+      "Capacidad multi-agente para equipos con diferentes niveles de acceso"
+    ]
+  },
+  "analysis": {
+    "title": "Análisis Multi-Plataforma SFD",
+    "summaryTitle": "Resumen Ejecutivo",
+    "findings": [
+      "<b>40% reducción promedio de tokens</b> en todas las plataformas",
+      "<b>96% continuidad de contexto</b> mantenida entre sesiones",
+      "<b>Ecosistema multi-agente</b> implementado exitosamente",
+      "<b>Portabilidad de sintaxis SFD</b> validada en diferentes arquitecturas"
+    ],
+    "achievements": [
+      "Agentes GitHub Copilot personalizados con formato .agent.md",
+      "Integración de sub-agentes Claude Code con herramientas MCP",
+      "Modos agente basados en reglas Cursor",
+      "Optimizaciones CLI terminal para Copilot y Claude Code",
+      "Sistema de persistencia de contexto SQLite",
+      "Optimización de referencias específicas de archivos (<code>file_path:line_number</code>)"
+    ],
+    "metricsTitle": "Métricas de Rendimiento",
+    "technicalLabel": "Técnico",
+    "technical": [
+      "<b>Eficiencia de tokens:</b> Reducción de costos API vs ingeniería de prompts tradicional",
+      "<b>Continuidad de contexto:</b> Persistencia del estado de sesión entre interacciones",
+      "<b>Tiempo de respuesta:</b> Análisis de latencia para diferentes tipos de operaciones",
+      "<b>Uso de memoria/CPU:</b> Patrones de consumo de recursos"
+    ],
+    "implementationLabel": "Implementación",
+    "implementation": [
+      "<b>Compatibilidad multi-plataforma:</b> Portabilidad de agentes entre plataformas",
+      "<b>Tiempo de desarrollo:</b> Horas requeridas para creación y adaptación de agentes",
+      "<b>Sobrecarga de mantenimiento:</b> Actualizaciones continuas y compatibilidad de versiones",
+      "<b>Recuperación de errores:</b> Tasas de éxito en manejo automático de fallos"
+    ],
+    "platformsTitle": "Comparación de plataformas",
+    "formatLabel": "Formato:",
+    "integrationLabel": "Integración:",
+    "toolsLabel": "Herramientas:",
+    "architectureLabel": "Arquitectura:",
+    "tokenReduction": "Reducción de Tokens",
+    "contextContinuity": "Continuidad de Contexto",
+    "platforms": [
+      {
+        "name": "GitHub Copilot Agents",
+        "format": "Archivo .agent.md con frontmatter YAML",
+        "integration": "Ecosistema de extensión VS Code",
+        "tools": "APIs nativas VS Code, integración GitHub, comandos terminal",
+        "architecture": "Orquestación de workflows basada en agentes"
+      },
+      {
+        "name": "Claude Code Agents",
+        "format": "Sub-agentes con invocación automática",
+        "integration": "Agentes definidos por usuario con prompts del sistema",
+        "tools": "Protocolo Model Context Protocol para descubrimiento de herramientas",
+        "architecture": "Enfoque first-command-line"
+      },
+      {
+        "name": "Cursor Agent Modes",
+        "format": "Personalidades AI especializadas",
+        "integration": "Patrones de comportamiento personalizables",
+        "tools": "Integración de múltiples proveedores AI",
+        "architecture": "Personalización profunda VS Code"
+      },
+      {
+        "name": "Workflows Basados en Terminal",
+        "format": "Interfaz directa de terminal GitHub Copilot",
+        "integration": "Sesiones interactivas de terminal Claude Code",
+        "tools": "Ejecución asíncrona de tareas",
+        "architecture": "Preservación del estado de sesión"
+      },
+      {
+        "name": "OpenCode Platform",
+        "format": "Integración nativa con herramientas CLI y Desktop",
+        "integration": "SDK completo para desarrollo con IA",
+        "tools": "Terminal commands, desktop app, IDE extensions",
+        "architecture": "Arquitectura modular con agentes especializados"
+      }
+    ],
+    "tokenReductionChart": "Gráfica de barras: reducción de tokens. Las cifras son las mismas de las tarjetas de cada plataforma.",
+    "contextContinuityChart": "Gráfica de barras: continuidad de contexto. Las cifras son las mismas de las tarjetas de cada plataforma.",
+    "rangeNote": "El tramo claro indica el rango de la cifra."
+  },
+  "dictionary": {
+    "title": "Diccionario SFD",
+    "required": "Requerido:",
+    "yes": "Sí",
+    "no": "No",
+    "viewExample": "Ver implementación completa",
+    "symbolsLabel": "Símbolos:",
+    "elements": [
+      {
+        "name": "@Agent",
+        "category": "Declaración Principal",
+        "description": "Anotación de agente con configuración completa incluyendo ID único, modelo, color y metadatos"
+      },
+      {
+        "name": "Task@",
+        "category": "Definición de Tareas",
+        "description": "Definición de tarea con dependencias, estado y configuración completa"
+      },
+      {
+        "name": "Step@",
+        "category": "Secuencias Lineales",
+        "description": "Paso numerado en secuencias lineales con checkpoints"
+      },
+      {
+        "name": "TOON Tables",
+        "category": "Datos Estructurados",
+        "description": "Tablas optimizadas para datos uniformes con sintaxis compacta"
+      }
+    ],
+    "symbolsTitle": "Símbolos y Operadores",
+    "symbols": [
+      {
+        "meaning": "Declaración de agente con metadatos",
+        "usage": "Siempre al inicio"
+      },
+      {
+        "meaning": "Tarea con ID y etiqueta humana",
+        "usage": "Workflows complejos"
+      },
+      {
+        "meaning": "Paso numerado en secuencia",
+        "usage": "Procesos lineales"
+      },
+      {
+        "meaning": "Transición o flujo hacia siguiente",
+        "usage": "Conectar elementos"
+      },
+      {
+        "meaning": "Ejecución paralela",
+        "usage": "Tareas concurrentes"
+      },
+      {
+        "meaning": "Decisión condicional",
+        "usage": "Lógica de bifurcación"
+      },
+      {
+        "meaning": "Bucle o repetición",
+        "usage": "Iteraciones"
+      },
+      {
+        "meaning": "Ejecución asíncrona",
+        "usage": "Procesos en background"
+      },
+      {
+        "meaning": "Persistencia a base de datos",
+        "usage": "Guardar contexto"
+      },
+      {
+        "meaning": "Propiedad con valor",
+        "usage": "Configuración"
+      },
+      {
+        "meaning": "Lista de valores",
+        "usage": "Múltiples elementos"
+      },
+      {
+        "meaning": "Objeto estructurado",
+        "usage": "Datos complejos"
+      },
+      {
+        "meaning": "Tabla TOON con N filas",
+        "usage": "Datos tabulares"
+      },
+      {
+        "meaning": "Referencia específica de archivo",
+        "usage": "Navegación precisa"
+      }
+    ],
+    "patternsTitle": "Patrones de Diseño",
+    "patterns": [
+      {
+        "name": "Coordinador",
+        "description": "Patrón para agentes que coordinan múltiples sub-agentes"
+      },
+      {
+        "name": "Pipeline",
+        "description": "Patrón secuencial para procesamiento de datos"
+      },
+      {
+        "name": "Especialista",
+        "description": "Patrón para agentes especializados en dominio específico"
+      }
+    ]
+  },
+  "technicalDocs": {
+    "title": "Documentación Técnica SFD",
+    "specificationTitle": "Especificación Técnica v3.1",
+    "versionLabel": "Versión",
+    "version": "3.1",
+    "releaseDateLabel": "Lanzamiento",
+    "releaseDate": "Enero 2026",
+    "compatibilityLabel": "Compatibilidad",
+    "featuresTitle": "Características Principales",
+    "features": [
+      "Sintaxis declarativa markdown",
+      "Coordinación multi-agente automática",
+      "Persistencia SQLite nativa",
+      "Ejecución de comandos bash/python/sqlite3",
+      "Optimización de tokens del 35-45%",
+      "Continuidad de contexto del 95-98%",
+      "Soporte para equipos mixtos",
+      "Validación de sintaxis automática"
+    ],
+    "architectureTitle": "Arquitectura del Sistema",
+    "technologiesLabel": "Tecnologías:",
+    "components": [
+      {
+        "name": "Parser SFD",
+        "description": "Analizador sintáctico que convierte SFD a estructuras ejecutables"
+      },
+      {
+        "name": "Coordinador de Agentes",
+        "description": "Sistema que maneja dependencias y ejecución paralela"
+      },
+      {
+        "name": "Motor de Persistencia",
+        "description": "Capa de abstracción para SQLite con esquema optimizado"
+      },
+      {
+        "name": "Ejecutor de Comandos",
+        "description": "Motor seguro para ejecución de comandos del sistema"
+      }
+    ],
+    "dataFlowTitle": "Data Flow",
+    "dataFlow": [
+      "Analizar SFD → AST",
+      "Validar sintaxis → Reporte de errores",
+      "Construir grafo de dependencias → Plan de ejecución",
+      "Ejecutar en paralelo → Agregación de resultados",
+      "Persistir contexto → Base de datos SQLite",
+      "Generar respuesta → Formato legible para humanos"
+    ]
+  },
+  "rules": {
+    "title": "Universal Agent Rules",
+    "intro": "Las reglas universales definen el marco operativo obligatorio para todos los agentes en el sistema SFD, asegurando consistencia, trazabilidad y eficiencia en interacciones multi-plataforma.",
+    "sections": [
+      {
+        "title": "1. Execution Workflow (Mandatory)",
+        "description": "Este flujo de ejecución establece los pasos obligatorios que todo agente debe seguir al procesar una solicitud. Incluye la carga de contextos, validación, planificación, ejecución paralela, actualización de base de datos y verificación final.",
+        "reason": "<b>Justificación:</b> Garantiza que todas las operaciones sean rastreables y consistentes, reduciendo errores humanos y mejorando la calidad de las respuestas. La obligatoriedad asegura que ningún agente omita pasos críticos como la verificación de integridad."
+      },
+      {
+        "title": "2. Binding Rules",
+        "description": "Reglas que vinculan las acciones de los agentes a estándares fijos, como leer CLAUDE.md antes de operar, mantener el estado en SQLite y usar operaciones batch para ediciones múltiples.",
+        "reason": "<b>Justificación:</b> Estas reglas previenen inconsistencias entre agentes y plataformas. Por ejemplo, R7 (DbFirst) asegura que el contexto de conversación nunca sobrepase el estado persistente, manteniendo la integridad del sistema."
+      },
+      {
+        "title": "3. Database Schema",
+        "description": "Esquema de base de datos SQLite con tablas para contexto de sesiones y notas, optimizado para trazabilidad y persistencia de agentes.",
+        "reason": "<b>Justificación:</b> Proporciona una estructura estandarizada para almacenar y recuperar información entre sesiones, facilitando la auditoría y la recuperación de estados. La inclusión de timestamps y claves primarias asegura integridad de datos."
+      },
+      {
+        "title": "4. Instruction File Structure",
+        "description": "Define la estructura de archivos de instrucciones como copilot-instructions.md, separando reglas universales (líneas 1-72) de configuraciones específicas de proyecto.",
+        "reason": "<b>Justificación:</b> Mantiene la claridad y evita conflictos entre reglas globales y locales. El marcador 'NOTE (IMPORTANT)' indica el límite, permitiendo evolución independiente de cada sección."
+      },
+      {
+        "title": "5. Task Protocol",
+        "description": "Protocolo de 7 pasos para ejecutar tareas: cargar reglas universales, leer CLAUDE.md, consultar SQLite, parsear solicitud, validar, ejecutar en batch y actualizar base de datos.",
+        "reason": "<b>Justificación:</b> Estandariza el ciclo de vida de cada tarea, asegurando que todas las decisiones se basen en datos actualizados y se registren para auditoría. Esto mejora la predictibilidad y reduce riesgos de operaciones incompletas."
+      },
+      {
+        "title": "6. Precedence",
+        "description": "Jerarquía de fuentes: universal-rules.md tiene prioridad máxima, seguido de CLAUDE.md, copilot-instructions.md, context.sqlite y finalmente la solicitud del usuario.",
+        "reason": "<b>Justificación:</b> Establece una cadena de autoridad clara para resolver conflictos. Las reglas universales son inmutables para garantizar consistencia global, mientras que fuentes locales permiten adaptaciones específicas."
+      },
+      {
+        "title": "7. Forced and Obligatory",
+        "description": "Todas las reglas anteriores son obligatorias sin excepciones, asegurando cumplimiento estricto en todos los contextos.",
+        "reason": "<b>Justificación:</b> La obligatoriedad previene desviaciones que podrían comprometer la integridad del sistema SFD. Cualquier excepción requiere aprobación explícita y documentación detallada."
+      }
+    ],
+    "fullTitle": "Reglas Universales Completas",
+    "fullDescription": "A continuación se muestra el contenido completo del archivo universal-agent-rules.md.",
+    "download": "Descargar Universal Agent Rules (md)",
+    "copy": "Copiar al Portapapeles"
+  },
+  "config": {
+    "title": "Configuración de Agentes",
+    "intro": "Archivos de configuración genéricos para cualquier proyecto que utiliza el sistema SFD. Copie estos archivos al raíz de su proyecto y ajuste según su stack tecnológico.",
+    "viewCode": "Ver código completo",
+    "directory": {
+      "title": "Estructura de Directorios",
+      "description": "Arquitectura de archivos y carpetas necesaria para la configuración de agentes SFD en cualquier proyecto."
+    },
+    "files": [
+      {
+        "title": "1. Archivo: universal-rules.md",
+        "description": "Archivo inmutable con reglas universales para TODOS los proyectos. No requiere modificaciones.",
+        "reason": "<b>Justificación:</b> Define el workflow obligatorio, reglas de binding, esquema de base de datos y protocolo de tareas que todos los agentes deben seguir."
+      },
+      {
+        "title": "2. Archivo: AGENTS.md (Plantilla)",
+        "description": "Plantilla base para configuración específica de cada proyecto. Requiere ajustes según stack tecnológico.",
+        "reason": "<b>Justificación:</b> Define comandos build/lint/test, estilos de código, convenciones de nombres y paths específicos del proyecto."
+      },
+      {
+        "title": "3. Ejemplo: .vscode/agents/fullstack-code-analyzer.md",
+        "description": "Archivo de definición de agente especializado en análisis de código. Ejemplo reutilizable.",
+        "reason": "<b>Justificación:</b> Cada agente define su workflow, métricas y pasos de ejecución. Son completamente reutilizables entre proyectos."
+      },
+      {
+        "title": "4. Base de Datos: SQLite Schema",
+        "description": "Esquema de base de datos para persistencia de contexto. Crear archivo .vscode/context.sqlite.",
+        "reason": "<b>Justificación:</b> SQLite proporciona persistencia de sesiones, notas y contexto de trabajo para continuidad entre interacciones."
+      },
+      {
+        "title": "5. Configuración Mínima Requerida",
+        "description": "Solo 2 ajustes necesarios: Stack tecnológico al inicio y paths del proyecto. El agente detecta automáticamente el resto.",
+        "reason": "<b>Justificación:</b> El agente lee el stack de la primera línea de AGENTS.md y ajusta comandos, estilos y convenciones automáticamente. La configuración se reduce a stack + paths."
+      }
+    ]
+  },
+  "agents": {
+    "title": "Ejemplos de Agentes SFD",
+    "viewImplementation": "Ver implementación completa",
+    "items": [
+      {
+        "title": "Fullstack Code Analyzer",
+        "description": "Agente especializado en análisis de calidad de código con métricas completas"
+      },
+      {
+        "title": "Technical Orchestrator",
+        "description": "Coordinador que maneja múltiples agentes en paralelo para análisis complejos"
+      },
+      {
+        "title": "SFD Agent Architect",
+        "description": "Arquitecto especializado en diseño y validación de agentes SFD"
+      }
+    ]
+  },
+  "index": {
+    "label": "Secciones de la página",
+    "items": [
+      "Ejemplo",
+      "Qué es",
+      "Análisis",
+      "Diccionario",
+      "Arquitectura",
+      "Reglas",
+      "Configuración",
+      "Agentes"
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+/* Colors of the original page in dark mode, and their light version */
+app-sfd {
+  --sfd-hero-from: #f8fafc;
+  --sfd-hero-to: #e0f2fe;
+  --sfd-from: #f8fafc;
+  --sfd-to: #dbeafe;
+  --sfd-text: #0f172a;
+  --sfd-muted: #475569;
+  --sfd-accent: #0e7490;
+  --sfd-info: #1d4ed8;
+  --sfd-danger: #be123c;
+  --sfd-success: #036c4e;
+  --sfd-badge: #d5e0ec;
+  --sfd-card: rgb(255 255 255 / 0.7);
+  --sfd-tint: rgb(8 145 178 / 0.1);
+  --sfd-border: rgb(8 145 178 / 0.4);
+  --sfd-glow: rgb(8 145 178 / 0.25);
+
+  display: block;
+  color: var(--sfd-text);
+
+  .sfd-hero {
+    background: linear-gradient(135deg, var(--sfd-hero-from), var(--sfd-hero-to));
+
+    h1 {
+      color: var(--sfd-accent);
+      text-shadow: 0 0 20px var(--sfd-glow);
+    }
+  }
+
+  .sfd-section {
+    display: block;
+    padding: 80px 16px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    background: linear-gradient(135deg, var(--sfd-from), var(--sfd-to));
+
+    &:nth-child(even) {
+      background: linear-gradient(135deg, var(--sfd-to), var(--sfd-from));
+    }
+  }
+
+  .sfd-title {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 0 0 15px var(--sfd-glow);
+
+    @media (min-width: 768px) {
+      font-size: 2.5rem;
+    }
+  }
+
+  .sfd-card,
+  .sfd-panel {
+    padding: 20px;
+    background: var(--sfd-card);
+    border: 1px solid var(--sfd-border);
+    border-radius: 12px;
+  }
+
+  .sfd-card {
+    padding: 20px;
+  }
+
+  .sfd-panel {
+    border-radius: 15px;
+
+    @media (min-width: 768px) {
+      padding: 30px;
+    }
+  }
+
+  .sfd-lift {
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+
+    &:hover {
+      border-color: var(--sfd-accent);
+      box-shadow: 0 10px 30px var(--sfd-glow);
+      transform: translateY(-4px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
+    }
+  }
+
+  .sfd-highlight {
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(135deg, rgb(0 212 255 / 0.2), rgb(0 255 136 / 0.2));
+    border: 1px solid var(--sfd-border);
+    border-radius: 10px;
+  }
+
+  .sfd-symbol,
+  .sfd-step {
+    padding: 15px;
+    text-align: center;
+    background: var(--sfd-tint);
+    border: 1px solid var(--sfd-border);
+    border-radius: 8px;
+  }
+
+  .sfd-step {
+    position: relative;
+    padding: 20px;
+    border-width: 2px;
+  }
+
+  .sfd-badge {
+    padding: 3px 7px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #16213e;
+    background: var(--sfd-badge);
+    border-radius: 4px;
+  }
+
+  /* Brand colors. The text color of each one is the one that can be read on it. */
+  .sfd-copilot {
+    --sfd-veil: rgb(0 0 0 / 0.2);
+
+    color: #fff;
+    background: #8250df;
+  }
+
+  .sfd-claude {
+    color: #111;
+    background: #cc785c;
+  }
+
+  .sfd-cursor {
+    color: #111;
+    background: #00a8ff;
+  }
+
+  .sfd-cli {
+    color: #111;
+    background: #2dce89;
+  }
+
+  .sfd-opencode {
+    --sfd-veil: rgb(0 0 0 / 0.2);
+
+    color: #fff;
+    background: #656363;
+  }
+
+  /* Softer version of a brand color, always away from the color of its text */
+  .sfd-soft {
+    --veil: var(--sfd-veil, rgb(255 255 255 / 0.2));
+
+    background-image: linear-gradient(var(--veil), var(--veil));
+  }
+
+  summary {
+    width: fit-content;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--sfd-accent);
+      text-decoration: underline;
+    }
+  }
+
+  .sfd-button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 7px 15px;
+    font-weight: 500;
+    background: var(--sfd-tint);
+    border: 1px solid var(--sfd-border);
+    border-radius: 6px;
+
+    &:hover {
+      background: var(--sfd-glow);
+    }
+  }
+}
+
+.app-dark app-sfd {
+  --sfd-hero-from: #1a1a2e;
+  --sfd-hero-to: #16213e;
+  --sfd-from: #16213e;
+  --sfd-to: #0f3460;
+  --sfd-text: #fff;
+  --sfd-muted: #a9bdd6;
+  --sfd-accent: #00d4ff;
+  --sfd-info: #93cdff;
+  --sfd-danger: #ff8fb3;
+  --sfd-success: #00f2c3;
+  --sfd-badge: #f4f5f7;
+  --sfd-card: rgb(255 255 255 / 0.08);
+  --sfd-tint: rgb(0 212 255 / 0.1);
+  --sfd-border: rgb(0 212 255 / 0.4);
+  --sfd-glow: rgb(0 212 255 / 0.3);
+}
