@@ -3,7 +3,7 @@
 **Syntax Functional Declarative (SFD)** is a declarative syntax, written in markdown, to design AI agents for real workflows. It is text that the model reads: no platform includes an SFD parser, and none is needed.
 
 - **Agents, skill, hooks and rules**: [plugins/sfd](plugins/sfd), ready to install in Claude Code and GitHub Copilot
-- **Interactive documentation**: https://davidmctf.github.io/#/sfd-project
+- **Interactive documentation**: https://davidmctf.github.io/sfd-project/
 
 ## What is new in v3.2
 

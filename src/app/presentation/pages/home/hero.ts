@@ -13,8 +13,14 @@ import { MovingSquares } from '@shared/components/moving-squares';
     >
       <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
       <app-moving-squares />
-      <h1 class="mb-6 text-5xl font-bold md:text-7xl">{{ 'home.greeting' | transloco }}</h1>
-      <p class="max-w-3xl text-lg md:text-2xl">{{ 'home.intro' | transloco }}</p>
+      <!-- The heading includes the name, for search engines and screen readers -->
+      <h1>
+        <span class="mb-6 block text-5xl font-bold md:text-7xl">{{
+          'home.greeting' | transloco
+        }}</span>&ngsp;<span class="block max-w-3xl text-lg font-normal md:text-2xl">{{
+          'home.intro' | transloco
+        }}</span>
+      </h1>
       <div class="mt-10 flex flex-wrap justify-center gap-3">
         <a
           routerLink="/contacto"

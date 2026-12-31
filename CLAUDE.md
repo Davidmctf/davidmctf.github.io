@@ -43,7 +43,9 @@ Clean Architecture, guideline A (layer-first) of `../Clean_Architecture_FrontEnd
 
 Bind ports to implementations, and register use cases, in `provideCoreFeature()` (`infrastructure/providers/core.providers.ts`).
 
-Routing uses the hash strategy (GitHub Pages). In-page links use `routerLink` + `fragment`; a plain `href="#id"` would change the route. Unknown URLs, including those of the previous site, redirect to home.
+The site is fully static: `outputMode: "static"` makes `pnpm build` write one HTML file per route, and nothing runs on a server (`@angular/ssr` is only used during the build). So components also run in Node while building: use `DOCUMENT`, and touch `window`, `localStorage` and similar only in `afterNextRender` or event handlers. `app.config.server.ts` holds what only applies to the build.
+
+URLs are real paths. A script in `index.html` redirects links of the previous site (`/#/sfd-project`). When adding a route, add it to that script and to `public/sitemap.xml`. In-page links use `routerLink` + `fragment`; a plain `href="#id"` would go to the home page. Unknown URLs, including those of the previous site, redirect to home.
 
 `<app-moving-squares>` draws the animated background of a section. Its parent must be `relative isolate`.
 
@@ -51,7 +53,7 @@ Routing uses the hash strategy (GitHub Pages). In-page links use `routerLink` + 
 
 Transloco loads `public/i18n/<lang>.json`; both languages are preloaded before the first render. Every key must exist in `es-MX.json` and `en-US.json`. The SFD page has its own files in `public/i18n/sfd/`, loaded by a route resolver (`sfd-texts.ts`); its lists are matched by position with the code in `sfd-samples.ts` and the constants of each section. The agents, rules, skill and hooks shown there are imported from `plugins/sfd`. `LanguageService` owns the active language, its localStorage key and the `lang` attribute of `<html>`.
 
-Each route's `title` is a key of `meta` in the translation files; `PageMetaStrategy` writes the page title and description from it. The preview of shared links is static, in `index.html` (`public/images/og.png`).
+Each route's `title` is a key of `meta` in the translation files; `PageMetaStrategy` writes the title, description, canonical URL and link preview from it. The preview image is `public/images/og.png`; the structured data about the author is in `index.html`.
 
 ### Icon fonts
 

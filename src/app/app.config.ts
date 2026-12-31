@@ -2,11 +2,11 @@ import { registerLocaleData } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import localeMx from '@angular/common/locales/es-MX';
 import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideClientHydration } from '@angular/platform-browser';
 import {
   provideRouter,
   TitleStrategy,
   withComponentInputBinding,
-  withHashLocation,
   withInMemoryScrolling,
   withRouterConfig,
 } from '@angular/router';
@@ -26,6 +26,7 @@ registerLocaleData(localeMx, 'es');
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    provideClientHydration(),
     provideHttpClient(),
     providePrimeNG(PrimeNgConfig),
     provideTransloco(translocoOptions),
@@ -33,8 +34,6 @@ export const appConfig: ApplicationConfig = {
     provideCoreFeature(),
     provideRouter(
       routes,
-      // GitHub Pages has no server-side rewrites; also keeps the previous site's URLs valid
-      withHashLocation(),
       withComponentInputBinding(),
       withRouterConfig({ paramsInheritanceStrategy: 'always', onSameUrlNavigation: 'reload' }),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),

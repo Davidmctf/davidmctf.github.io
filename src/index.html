@@ -2,17 +2,26 @@
 <html lang="es-MX">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // Links of the previous site: /#/sfd-project#analysis is now /sfd-project#analysis
+      (function () {
+        var old = /^#\/([\w-]*)(#[\w-]+)?/.exec(location.hash);
+        if (!old) return;
+        var page = ['contacto', 'sfd-project'].indexOf(old[1]) < 0 ? '' : old[1];
+        location.replace('/' + page + (old[2] || ''));
+      })();
+    </script>
     <title>David Muñoz Cruz | Full Stack Developer</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- PageMetaStrategy rewrites the title and description on each page and language -->
+    <!-- PageMetaStrategy rewrites these tags on each page and language -->
     <meta
       name="description"
       content="Desarrollador Full stack. Microservicios, integración de IA y aplicaciones web modernas."
     />
     <link rel="canonical" href="https://davidmctf.github.io/" />
 
-    <!-- Preview of a shared link. Those readers do not run JavaScript, so it stays in Spanish -->
+    <!-- Preview of a shared link -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="David Muñoz Cruz" />
     <meta property="og:title" content="David Muñoz Cruz | Full Stack Developer" />
@@ -28,13 +37,37 @@
     <meta property="og:image:alt" content="Logo de David Muñoz Cruz, desarrollador Full stack" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://davidmctf.github.io/#person",
+            "name": "David Muñoz Cruz",
+            "jobTitle": "Full Stack Developer",
+            "url": "https://davidmctf.github.io/",
+            "image": "https://davidmctf.github.io/images/david-munoz-cruz.webp",
+            "sameAs": ["https://github.com/Davidmctf", "https://linkedin.com/in/davidmct"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://davidmctf.github.io/#website",
+            "url": "https://davidmctf.github.io/",
+            "name": "David Muñoz Cruz",
+            "inLanguage": ["es-MX", "en-US"],
+            "author": { "@id": "https://davidmctf.github.io/#person" }
+          }
+        ]
+      }
+    </script>
+
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" href="logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   </head>
   <body>
     <app-root></app-root>
-    <noscript>Este sitio necesita JavaScript. This site needs JavaScript.</noscript>
     <script>
       (function () {
         var theme = localStorage.getItem('portafolio-theme');

@@ -1,9 +1,9 @@
 {
   "name": "sfd",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "Six language-agnostic agents written in SFD (Syntax Functional Declarative), with session memory in SQLite.",
   "author": { "name": "David Muñoz Cruz", "url": "https://github.com/Davidmctf" },
-  "homepage": "https://davidmctf.github.io/#/sfd-project",
+  "homepage": "https://davidmctf.github.io/sfd-project/",
   "repository": "https://github.com/Davidmctf/davidmctf.github.io",
   "license": "MIT",
   "keywords": ["sfd", "agents", "code-review", "security", "architecture", "database", "session"]

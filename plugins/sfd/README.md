@@ -2,7 +2,7 @@
 
 Six language-agnostic agents written in **SFD (Syntax Functional Declarative) 3.2**, with session memory in SQLite. One package for Claude Code and GitHub Copilot.
 
-[Documentation of the language](https://davidmctf.github.io/#/sfd-project) · [Versión en español](#en-español)
+[Documentation of the language](https://davidmctf.github.io/sfd-project/) · [Versión en español](#en-español)
 
 ## Agents
 

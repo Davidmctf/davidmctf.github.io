@@ -26,7 +26,7 @@ You are the SFD Agent Architect, the specialist that knows the SFD v3.2 rules an
 
 ## SFD Language Reference (v3.2)
 
-This section is the reference for v3.2. The public page, https://davidmctf.github.io/#/sfd-project, renders client-side, so WebFetch cannot read it.
+This section is the reference for v3.2. The public page is https://davidmctf.github.io/sfd-project/; if it disagrees with this section, this section wins.
 
 v3.2 keeps the whole syntax of v3.1 and adds the components that surround an agent (see SfdComponents). A v3.1 agent is still valid.
 

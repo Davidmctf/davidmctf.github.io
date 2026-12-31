@@ -19,7 +19,7 @@ En una sesión de Claude Code:
 ```
 
 - [Qué hace cada agente y cómo se instala en Copilot](plugins/sfd/README.md)
-- [Documentación interactiva](https://davidmctf.github.io/#/sfd-project)
+- [Documentación interactiva](https://davidmctf.github.io/sfd-project/)
 - [Reporte técnico](SFD-Documentation-README.md)
 
 ## Tecnologías
@@ -61,7 +61,7 @@ This repository also publishes six language-agnostic agents as a plugin for Clau
 
 ## Contacto
 
-[LinkedIn](https://linkedin.com/in/davidmct) · [Formulario](https://davidmctf.github.io/#/contacto)
+[LinkedIn](https://linkedin.com/in/davidmct) · [Formulario](https://davidmctf.github.io/contacto/)
 
 ## Licencia
 

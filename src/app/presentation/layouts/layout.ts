@@ -14,7 +14,7 @@ const NAVBAR_HEIGHT = 80;
   imports: [CursorGlow, Footer, Navbar, RouterOutlet, TranslocoPipe, WhatsappButton],
   host: { class: 'flex min-h-screen flex-col' },
   template: `
-    <!-- A button, not a link: with hash routing, href="#main" would change the route -->
+    <!-- A button, not a link: with <base href="/">, href="#main" would go to the home page -->
     <button
       type="button"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-surface-900 focus:px-4 focus:py-2 focus:text-white"

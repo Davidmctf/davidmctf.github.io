@@ -1,4 +1,4 @@
-import { Injectable, afterNextRender, effect, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, afterNextRender, effect, inject, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 
@@ -9,6 +9,7 @@ const STORAGE_KEY = 'portafolio-lang';
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private transloco = inject(TranslocoService);
+  private document = inject(DOCUMENT);
   readonly currentLang = signal<AppLang>('es-MX');
   private initialized = false;
 
@@ -22,8 +23,7 @@ export class LanguageService {
 
     effect(() => {
       const lang = this.currentLang();
-      if (typeof localStorage === 'undefined') return;
-      document.documentElement.lang = lang;
+      this.document.documentElement.lang = lang;
       if (!this.initialized) return;
       localStorage.setItem(STORAGE_KEY, lang);
     });

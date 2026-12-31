@@ -7,6 +7,7 @@ import { translocoOptions } from '@infrastructure/config/translation.config';
 import { provideCoreFeature } from '@infrastructure/providers/core.providers';
 import { PageMetaStrategy } from '@presentation/store/page-meta.strategy';
 import { routes } from './app.routes';
+import sitemap from '../../public/sitemap.xml' with { loader: 'text' };
 import en from '../../public/i18n/en-US.json';
 import es from '../../public/i18n/es-MX.json';
 
@@ -64,6 +65,22 @@ describe('App shell', () => {
     page.querySelector<HTMLButtonElement>('app-navbar button')!.click();
     await vi.waitFor(() => expect(document.title).toBe(en.meta.contact.title));
     expect(description()?.content).toBe(en.meta.contact.description);
+  });
+
+  it('gives each page its own address, and lists it in the sitemap', async () => {
+    document.head.insertAdjacentHTML('beforeend', '<link rel="canonical" href="" />');
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]')!;
+    const pages = routes[0].children!.map(({ path }) => path);
+    expect(sitemap.match(/<loc>/g)).toHaveLength(pages.length);
+
+    for (const path of ['contacto', '']) {
+      await harness.navigateByUrl(`/${path}#any`);
+      const url = `https://davidmctf.github.io/${path && `${path}/`}`;
+      await vi.waitFor(() => expect(canonical.href).toBe(url));
+      expect(document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.content).toBe(url);
+      expect(sitemap).toContain(`<loc>${url}</loc>`);
+    }
+    canonical.remove();
   });
 
   it('opens the mobile menu and closes it with Escape', async () => {
