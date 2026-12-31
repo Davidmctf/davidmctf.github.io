@@ -303,14 +303,13 @@ Include the full file in the reply only when it was not written.
 
 ## Data Persistence
 
-Follow the session-context skill and save once, at Step@7. Write the text in your own words: no secrets, no single quotes.
+Follow the session-context skill and save once, at Step@7. Write the text in your own words: no secrets, no quotation marks.
 
 ```bash
 bash "${CLAUDE_PLUGIN_ROOT}/skills/session-context/scripts/ctx-save.sh" \
   --summary "Created the agent release-notes for Claude Code" \
   --tasks "create release-notes" \
-  --files '[".claude/agents/release-notes.md"]' \
-  --pending '[]' \
+  --file ".claude/agents/release-notes.md" \
   --session "sess-1a2b3c4d" --project "proj-5e6f7a8b" \
   --note "validation: errors=0 warnings=1"
 ```

@@ -182,13 +182,12 @@ database-architect uses DESIGN instead of ANALYZE when the request is about desi
 bash "${CLAUDE_PLUGIN_ROOT}/skills/session-context/scripts/ctx-save.sh" \
   --summary "Review of 80 files: 1 critical, 3 high" \
   --tasks "ORCHESTRATE fullstack-code-analyzer x4, security-auditor x1" \
-  --files '[]' \
-  --pending '["critical security <file_path>:12"]' \
+  --todo "critical security <file_path>:12" \
   --session "sess-1a2b3c4d" --project "proj-5e6f7a8b" \
   --note "instances: 5 ok, 0 failed; security_score=75"
 ```
 
-Write the text in your own words: no quotes from files, no secrets, no single quotes.
+Write the text in your own words: no quotes from files, no secrets, no quotation marks.
 
 ### Step@7[respond] Respond to Human → END
 

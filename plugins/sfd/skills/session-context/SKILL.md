@@ -9,7 +9,7 @@ Only access point to `context.sqlite`. Path resolution, schema, escaping and loc
 
 ## Scripts
 
-Run them from the project root (resolution is relative to the working directory), always through `bash`. They need `sqlite3` in the PATH. They are in `scripts/`, next to this file: if a client leaves the path below unresolved, use that folder.
+Run them from the project root (resolution is relative to the working directory), always through `bash`. They need `sqlite3` in the PATH. They are in `scripts/`, next to this file: if a client leaves the path below unresolved, use that folder. On Windows use the `bash` of Git, not the one of WSL: `& "C:\Program Files\Git\bin\bash.exe"` from PowerShell.
 
 **Scripts[3]{script,purpose,output}**:
 ctx-resolve.sh,"Find the DB: $CTX_DB, else the first existing of .claude/, .github/, .vscode/ context.sqlite, else create .claude/context.sqlite. ctx-load and ctx-save call it for you","DB path"
@@ -19,13 +19,13 @@ ctx-save.sh --summary TEXT [options],"Save one session in a single transaction",
 **SaveOptions[7]{option,meaning}**:
 --summary,"What the session did, one line (required)"
 --tasks,"Completed tasks, free text"
---files,"Modified files, JSON array; default []. Use / in paths: a single \ is invalid JSON"
---pending,"Open work, JSON array; default []"
+--file,"One modified file; repeatable"
+--todo,"One open task; repeatable"
 --session,"session_id returned by ctx-load"
 --project,"project_id returned by ctx-load"
 --note,"Extra note, such as a decision; repeatable"
 
-Always pass `--session` and `--project`: they are stored as the note `session=ID project=ID`, which is how the next load recovers the same project_id.
+Write values without quotation marks: PowerShell removes them. Always pass `--session` and `--project`: they are stored as the note `session=ID project=ID`, which is how the next load recovers the same project_id.
 
 ## Rules (Binding)
 
@@ -42,7 +42,7 @@ Skill rules:
 **S2_OneDb**: read and write the same DB; keep the same working directory for the whole task
 **S3_SingleWriter**: with parallel instances, only the coordinator calls ctx-save.sh
 **S4_NoSecrets**: no credentials or personal data in summary, tasks or notes
-**S5_ShortFields**: summary is one line; details go in --tasks and --pending
+**S5_ShortFields**: summary is one line; details go in --tasks and --todo
 
 ## Workflow@SessionContext (REQUIRED)
 
@@ -75,8 +75,10 @@ Keep `session_id` and `project_id` for Step@3. `last_session: null` means there 
 bash "${CLAUDE_PLUGIN_ROOT}/skills/session-context/scripts/ctx-save.sh" \
   --summary "Added the export endpoint" \
   --tasks "Implemented the endpoint; updated the docs" \
-  --files '["src/export.ext","docs/api.md"]' \
-  --pending '["add pagination","review error messages"]' \
+  --file "src/export.ext" \
+  --file "docs/api.md" \
+  --todo "add pagination" \
+  --todo "review error messages" \
   --session "sess-1a2b3c4d" --project "proj-5e6f7a8b" \
   --note "DECISION: exports are generated on demand"
 ```

@@ -217,14 +217,12 @@ Return only valid JSON, with no text around it. Proposed DDL and migrations go i
 
 ## Data Persistence
 
-Follow the session-context skill. Save once, only when persist is not false, and pass `--session` and `--project` only if they are sess- or proj- plus 8 hex characters. Write the text in your own words: no quotes from files, no credentials or row data, no single quotes.
+Follow the session-context skill. Save once, only when persist is not false, and pass `--session` and `--project` only if they are sess- or proj- plus 8 hex characters. Write the text in your own words: no quotes from files, no credentials or row data, no quotation marks.
 
 ```bash
 bash "${CLAUDE_PLUGIN_ROOT}/skills/session-context/scripts/ctx-save.sh" \
   --summary "Database review: 0 critical, 0 high" \
   --tasks "ANALYZE all" \
-  --files '[]' \
-  --pending '[]' \
   --session "sess-1a2b3c4d" --project "proj-5e6f7a8b" \
   --note "metrics: smells_count=0 tech_debt_hours=0.5"
 ```

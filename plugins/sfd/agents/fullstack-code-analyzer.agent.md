@@ -326,14 +326,13 @@ Return only valid JSON, with no text around it.
 
 ## Data Persistence
 
-Follow the session-context skill. Save once, only when persist is not false, and pass `--session` and `--project` only if they are sess- or proj- plus 8 hex characters. Write the text in your own words: no quotes from files, no secrets, no single quotes.
+Follow the session-context skill. Save once, only when persist is not false, and pass `--session` and `--project` only if they are sess- or proj- plus 8 hex characters. Write the text in your own words: no quotes from files, no secrets, no quotation marks.
 
 ```bash
 bash "${CLAUDE_PLUGIN_ROOT}/skills/session-context/scripts/ctx-save.sh" \
   --summary "Code analysis: 0 critical, 2 high" \
   --tasks "ANALYZE all" \
-  --files '[]' \
-  --pending '["high complexity <file_path>:42"]' \
+  --todo "high complexity <file_path>:42" \
   --session "sess-1a2b3c4d" --project "proj-5e6f7a8b" \
   --note "metrics: complexity_score=12 maintainability=78"
 ```

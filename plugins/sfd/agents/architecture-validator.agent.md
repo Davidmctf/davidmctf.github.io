@@ -221,14 +221,13 @@ Return only valid JSON, with no text around it.
 
 ## Data Persistence
 
-Follow the session-context skill. Save once, only when persist is not false, and pass `--session` and `--project` only if they are sess- or proj- plus 8 hex characters. Write the text in your own words: no quotes from files, no single quotes.
+Follow the session-context skill. Save once, only when persist is not false, and pass `--session` and `--project` only if they are sess- or proj- plus 8 hex characters. Write the text in your own words: no quotes from files, no quotation marks.
 
 ```bash
 bash "${CLAUDE_PLUGIN_ROOT}/skills/session-context/scripts/ctx-save.sh" \
   --summary "Architecture validation: 1 violation" \
   --tasks "VALIDATE all" \
-  --files '[]' \
-  --pending '["high smell <file_path>:3"]' \
+  --todo "high smell <file_path>:3" \
   --session "sess-1a2b3c4d" --project "proj-5e6f7a8b" \
   --note "metrics: violations_count=1 tech_debt_hours=2"
 ```

@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Persist one session in a single transaction.
-# Usage: ctx-save.sh --summary TEXT [--tasks TEXT] [--files JSON] [--pending JSON]
+# Usage: ctx-save.sh --summary TEXT [--tasks TEXT] [--file PATH]... [--todo TEXT]...
 #                    [--session ID] [--project ID] [--note TEXT]...
+# --files JSON and --pending JSON also work, but PowerShell removes the quotes inside an
+# argument, so --file and --todo are the safe way to pass a list from any shell.
 # Exit: 0 ok, 1 database error, 2 bad arguments, 3 database still locked, 127 sqlite3 missing.
 set -u
 
@@ -10,15 +12,15 @@ MAX_ATTEMPTS=5
 
 usage_error() {
   echo "ctx-save: $1" >&2
-  echo "usage: ctx-save.sh --summary TEXT [--tasks TEXT] [--files JSON] [--pending JSON] [--session ID] [--project ID] [--note TEXT]..." >&2
+  echo "usage: ctx-save.sh --summary TEXT [--tasks TEXT] [--file PATH]... [--todo TEXT]... [--session ID] [--project ID] [--note TEXT]..." >&2
   exit 2
 }
 
 SUMMARY="" TASKS="" FILES="[]" PENDING="[]" SESSION="" PROJECT=""
-NOTES=()
+NOTES=() FILE_LIST=() TODO_LIST=()
 while [ $# -gt 0 ]; do
   case $1 in
-    --summary | --tasks | --files | --pending | --session | --project | --note)
+    --summary | --tasks | --files | --file | --pending | --todo | --session | --project | --note)
       [ $# -ge 2 ] || usage_error "$1 needs a value"
       ;;
     *) usage_error "unknown argument: $1" ;;
@@ -27,7 +29,9 @@ while [ $# -gt 0 ]; do
     --summary) SUMMARY=$2 ;;
     --tasks) TASKS=$2 ;;
     --files) FILES=$2 ;;
+    --file) FILE_LIST+=("${2//\\//}") ;; # C:\dir -> C:/dir
     --pending) PENDING=$2 ;;
+    --todo) TODO_LIST+=("$2") ;;
     --session)
       [[ $2 =~ ^sess-[0-9a-f]{8}$ ]] || usage_error "--session must match sess- + 8 hex digits"
       SESSION=$2
@@ -56,18 +60,33 @@ sql_quote() {
   REPLY=$q${REPLY//$sub/$sub_sql}$q
 }
 
+# Set REPLY to an SQL expression: the JSON array $1 with the remaining arguments added.
+json_list_sql() {
+  local base items="" item
+  sql_quote "$1"; base=$REPLY
+  shift
+  [ $# -gt 0 ] || return 0
+  for item in "$@"; do
+    sql_quote "$item"
+    items+=" UNION ALL SELECT $REPLY"
+  done
+  REPLY="(SELECT json_group_array(value) FROM (SELECT value FROM json_each($base)$items))"
+}
+
 sql_quote "$SUMMARY"; SUMMARY_SQL=$REPLY
 sql_quote "$TASKS"; TASKS_SQL=$REPLY
+
 sql_quote "$FILES"; FILES_SQL=$REPLY
 sql_quote "$PENDING"; PENDING_SQL=$REPLY
-
 VALID=$(printf 'SELECT json_valid(%s), json_valid(%s);\n' "$FILES_SQL" "$PENDING_SQL" |
   sqlite3 -batch -noheader -list :memory: 2>/dev/null)
 case ${VALID//$'\r'/} in
   "1|1") ;;
-  "0|"*) usage_error "--files is not valid JSON" ;;
-  *) usage_error "--pending is not valid JSON" ;;
+  "0|"*) usage_error "--files is not valid JSON; use --file PATH once per file" ;;
+  *) usage_error "--pending is not valid JSON; use --todo TEXT once per task" ;;
 esac
+json_list_sql "$FILES" ${FILE_LIST[@]+"${FILE_LIST[@]}"}; FILES_SQL=$REPLY
+json_list_sql "$PENDING" ${TODO_LIST[@]+"${TODO_LIST[@]}"}; PENDING_SQL=$REPLY
 
 SQL=".timeout 5000
 BEGIN IMMEDIATE;

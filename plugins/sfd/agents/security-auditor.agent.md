@@ -227,14 +227,13 @@ Return only valid JSON, with no text around it.
 
 ## Data Persistence
 
-Follow the session-context skill. Save once, only when persist is not false, and pass `--session` and `--project` only if they are sess- or proj- plus 8 hex characters. Write the text in your own words: no quotes from files, no secrets, no single quotes.
+Follow the session-context skill. Save once, only when persist is not false, and pass `--session` and `--project` only if they are sess- or proj- plus 8 hex characters. Write the text in your own words: no quotes from files, no secrets, no quotation marks.
 
 ```bash
 bash "${CLAUDE_PLUGIN_ROOT}/skills/session-context/scripts/ctx-save.sh" \
   --summary "Security audit: 1 critical, 0 high" \
   --tasks "AUDIT_OWASP all" \
-  --files '[]' \
-  --pending '["critical security <file_path>:12"]' \
+  --todo "critical security <file_path>:12" \
   --session "sess-1a2b3c4d" --project "proj-5e6f7a8b" \
   --note "metrics: security_score=75 tech_debt_hours=4"
 ```
