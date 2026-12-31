@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "Documentación SFD v3.1",
+    "title": "Documentación SFD v3.2",
     "subtitle": "Syntax Functional Declarative - Lenguaje para agentes IA multi-plataforma",
     "start": "Empezar por el ejemplo",
     "stats": [
@@ -156,7 +156,8 @@
     ],
     "tokenReductionChart": "Gráfica de barras: reducción de tokens. Las cifras son las mismas de las tarjetas de cada plataforma.",
     "contextContinuityChart": "Gráfica de barras: continuidad de contexto. Las cifras son las mismas de las tarjetas de cada plataforma.",
-    "rangeNote": "El tramo claro indica el rango de la cifra."
+    "rangeNote": "El tramo claro indica el rango de la cifra.",
+    "figuresNote": "Cifras medidas por el autor con la versión 3.1."
   },
   "dictionary": {
     "title": "Diccionario SFD",
@@ -264,22 +265,23 @@
   },
   "technicalDocs": {
     "title": "Documentación Técnica SFD",
-    "specificationTitle": "Especificación Técnica v3.1",
+    "specificationTitle": "Especificación Técnica v3.2",
     "versionLabel": "Versión",
-    "version": "3.1",
+    "version": "3.2",
     "releaseDateLabel": "Lanzamiento",
-    "releaseDate": "Enero 2026",
+    "releaseDate": "Diciembre 2026",
     "compatibilityLabel": "Compatibilidad",
     "featuresTitle": "Características Principales",
     "features": [
       "Sintaxis declarativa markdown",
       "Coordinación multi-agente automática",
-      "Persistencia SQLite nativa",
+      "Persistencia de sesión en SQLite",
       "Ejecución de comandos bash/python/sqlite3",
       "Optimización de tokens del 35-45%",
       "Continuidad de contexto del 95-98%",
       "Soporte para equipos mixtos",
-      "Validación de sintaxis automática"
+      "Validación de sintaxis automática",
+      "Skills, hooks y plugins (nuevo en 3.2)"
     ],
     "architectureTitle": "Arquitectura del Sistema",
     "technologiesLabel": "Tecnologías:",
@@ -322,27 +324,27 @@
       },
       {
         "title": "2. Binding Rules",
-        "description": "Reglas que vinculan las acciones de los agentes a estándares fijos, como leer CLAUDE.md antes de operar, mantener el estado en SQLite y usar operaciones batch para ediciones múltiples.",
+        "description": "Reglas que vinculan las acciones de los agentes a estándares fijos, como leer AGENTS.md o CLAUDE.md antes de operar, mantener el estado en SQLite y agrupar las ediciones independientes en un solo paso.",
         "reason": "<b>Justificación:</b> Estas reglas previenen inconsistencias entre agentes y plataformas. Por ejemplo, R7 (DbFirst) asegura que el contexto de conversación nunca sobrepase el estado persistente, manteniendo la integridad del sistema."
       },
       {
         "title": "3. Database Schema",
-        "description": "Esquema de base de datos SQLite con tablas para contexto de sesiones y notas, optimizado para trazabilidad y persistencia de agentes.",
+        "description": "Tablas de SQLite para el contexto de sesiones y las notas. Solo las usan los scripts del skill session-context; ningún agente escribe SQL a mano.",
         "reason": "<b>Justificación:</b> Proporciona una estructura estandarizada para almacenar y recuperar información entre sesiones, facilitando la auditoría y la recuperación de estados. La inclusión de timestamps y claves primarias asegura integridad de datos."
       },
       {
         "title": "4. Instruction File Structure",
-        "description": "Define la estructura de archivos de instrucciones como copilot-instructions.md, separando reglas universales (líneas 1-72) de configuraciones específicas de proyecto.",
+        "description": "Define la estructura de los archivos de instrucciones (AGENTS.md o CLAUDE.md): las reglas universales van antes del marcador 'NOTE (IMPORTANT)' y lo específico del proyecto, después.",
         "reason": "<b>Justificación:</b> Mantiene la claridad y evita conflictos entre reglas globales y locales. El marcador 'NOTE (IMPORTANT)' indica el límite, permitiendo evolución independiente de cada sección."
       },
       {
         "title": "5. Task Protocol",
-        "description": "Protocolo de 7 pasos para ejecutar tareas: cargar reglas universales, leer CLAUDE.md, consultar SQLite, parsear solicitud, validar, ejecutar en batch y actualizar base de datos.",
+        "description": "Protocolo de 7 pasos para ejecutar tareas: cargar reglas universales, leer AGENTS.md o CLAUDE.md, cargar la sesión, parsear solicitud, validar, ejecutar en batch y guardar la sesión.",
         "reason": "<b>Justificación:</b> Estandariza el ciclo de vida de cada tarea, asegurando que todas las decisiones se basen en datos actualizados y se registren para auditoría. Esto mejora la predictibilidad y reduce riesgos de operaciones incompletas."
       },
       {
         "title": "6. Precedence",
-        "description": "Jerarquía de fuentes: universal-rules.md tiene prioridad máxima, seguido de CLAUDE.md, copilot-instructions.md, context.sqlite y finalmente la solicitud del usuario.",
+        "description": "Jerarquía de fuentes: universal-rules.md tiene prioridad máxima, seguido de AGENTS.md o CLAUDE.md, context.sqlite y finalmente la solicitud del usuario.",
         "reason": "<b>Justificación:</b> Establece una cadena de autoridad clara para resolver conflictos. Las reglas universales son inmutables para garantizar consistencia global, mientras que fuentes locales permiten adaptaciones específicas."
       },
       {
@@ -352,17 +354,23 @@
       }
     ],
     "fullTitle": "Reglas Universales Completas",
-    "fullDescription": "A continuación se muestra el contenido completo del archivo universal-agent-rules.md.",
+    "fullDescription": "A continuación se muestra el contenido completo del archivo universal-rules.md.",
     "download": "Descargar Universal Agent Rules (md)",
     "copy": "Copiar al Portapapeles"
   },
   "config": {
     "title": "Configuración de Agentes",
-    "intro": "Archivos de configuración genéricos para cualquier proyecto que utiliza el sistema SFD. Copie estos archivos al raíz de su proyecto y ajuste según su stack tecnológico.",
+    "intro": "Instala el plugin para tener los agentes, el skill, los hooks y las reglas en cualquier proyecto. Después solo ajusta AGENTS.md según tu stack tecnológico.",
     "viewCode": "Ver código completo",
+    "install": {
+      "title": "Instalar el plugin",
+      "description": "El mismo paquete está hecho para Claude Code y GitHub Copilot. Se instala desde el repositorio público de este portafolio.",
+      "clients": ["Claude Code", "GitHub Copilot CLI"],
+      "requirements": "Necesita bash y sqlite3. Sin sqlite3 los agentes funcionan, pero no guardan la sesión."
+    },
     "directory": {
       "title": "Estructura de Directorios",
-      "description": "Arquitectura de archivos y carpetas necesaria para la configuración de agentes SFD en cualquier proyecto."
+      "description": "Tu proyecto solo necesita AGENTS.md. Los agentes crean context.sqlite al guardar la primera sesión; no lo subas a git. Lo demás viene en el plugin."
     },
     "files": [
       {
@@ -376,19 +384,29 @@
         "reason": "<b>Justificación:</b> Define comandos build/lint/test, estilos de código, convenciones de nombres y paths específicos del proyecto."
       },
       {
-        "title": "3. Ejemplo: .vscode/agents/fullstack-code-analyzer.md",
+        "title": "3. Ejemplo: agents/fullstack-code-analyzer.agent.md",
         "description": "Archivo de definición de agente especializado en análisis de código. Ejemplo reutilizable.",
         "reason": "<b>Justificación:</b> Cada agente define su workflow, métricas y pasos de ejecución. Son completamente reutilizables entre proyectos."
       },
       {
         "title": "4. Base de Datos: SQLite Schema",
-        "description": "Esquema de base de datos para persistencia de contexto. Crear archivo .vscode/context.sqlite.",
+        "description": "Esquema de base de datos para persistencia de contexto. El plugin crea el archivo .claude/context.sqlite por ti.",
         "reason": "<b>Justificación:</b> SQLite proporciona persistencia de sesiones, notas y contexto de trabajo para continuidad entre interacciones."
       },
       {
         "title": "5. Configuración Mínima Requerida",
-        "description": "Solo 2 ajustes necesarios: Stack tecnológico al inicio y paths del proyecto. El agente detecta automáticamente el resto.",
-        "reason": "<b>Justificación:</b> El agente lee el stack de la primera línea de AGENTS.md y ajusta comandos, estilos y convenciones automáticamente. La configuración se reduce a stack + paths."
+        "description": "Solo 2 ajustes necesarios: stack tecnológico al inicio y paths del proyecto. Lo que no escribas, los agentes lo buscan en el repositorio.",
+        "reason": "<b>Justificación:</b> Los agentes leen el stack al inicio de AGENTS.md y siguen los comandos, estilos y convenciones que indiques. La configuración se reduce a stack + paths."
+      },
+      {
+        "title": "6. Skill: session-context",
+        "description": "Carga y guarda la sesión con scripts. Lo comparten todos los agentes.",
+        "reason": "<b>Justificación:</b> Un procedimiento que usan varios agentes se escribe una sola vez. Los scripts resuelven la ruta, las comillas y los bloqueos de la base."
+      },
+      {
+        "title": "7. Hooks: hooks.json",
+        "description": "Al iniciar, restaura la última sesión guardada y le da a cada agente la ruta de los scripts.",
+        "reason": "<b>Justificación:</b> Una regla escrita depende de que el modelo la recuerde. Un hook se ejecuta siempre."
       }
     ]
   },
@@ -407,6 +425,18 @@
       {
         "title": "SFD Agent Architect",
         "description": "Arquitecto especializado en diseño y validación de agentes SFD"
+      },
+      {
+        "title": "Security Auditor",
+        "description": "Revisor de seguridad: autenticación, inyección, secretos y dependencias, con CWE y OWASP"
+      },
+      {
+        "title": "Database Architect",
+        "description": "Especialista en esquemas, migraciones, consultas e índices; propone los cambios como texto"
+      },
+      {
+        "title": "Architecture Validator",
+        "description": "Compara el código con la arquitectura que el propio proyecto documenta"
       }
     ]
   },

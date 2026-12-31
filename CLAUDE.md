@@ -29,7 +29,7 @@ pnpm icons                                          # rebuild the icon font (sta
 pnpm format                                         # Prettier; there is no ESLint
 ```
 
-Husky runs lint-staged (Prettier) on commit and `format:check && build && test` on push. The README's `ng e2e` does not work: no e2e framework is installed.
+Husky runs lint-staged (Prettier) on commit and `format:check && build && test` on push. There is no e2e framework.
 
 ## Architecture
 
@@ -49,7 +49,7 @@ Routing uses the hash strategy (GitHub Pages). In-page links use `routerLink` + 
 
 ### Translations
 
-Transloco loads `public/i18n/<lang>.json`; both languages are preloaded before the first render. Every key must exist in `es-MX.json` and `en-US.json`. The SFD page has its own files in `public/i18n/sfd/`, loaded by a route resolver (`sfd-texts.ts`); its lists are matched by position with the code in `sfd-samples.ts` and the constants of each section. `LanguageService` owns the active language, its localStorage key and the `lang` attribute of `<html>`.
+Transloco loads `public/i18n/<lang>.json`; both languages are preloaded before the first render. Every key must exist in `es-MX.json` and `en-US.json`. The SFD page has its own files in `public/i18n/sfd/`, loaded by a route resolver (`sfd-texts.ts`); its lists are matched by position with the code in `sfd-samples.ts` and the constants of each section. The agents, rules, skill and hooks shown there are imported from `plugins/sfd`. `LanguageService` owns the active language, its localStorage key and the `lang` attribute of `<html>`.
 
 Each route's `title` is a key of `meta` in the translation files; `PageMetaStrategy` writes the page title and description from it. The preview of shared links is static, in `index.html` (`public/images/og.png`).
 

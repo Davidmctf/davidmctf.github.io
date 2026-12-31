@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CodeActions } from '../code-actions';
 import { IconTile } from '../icon-tile';
 import { SectionHeading } from '../section-heading';
 import { AGENT_EXAMPLES } from '../sfd-samples';
@@ -6,11 +7,18 @@ import { injectSfdTexts } from '../sfd-texts';
 import { Terminal } from '../terminal';
 
 /** In the order of `agents.items` in the translation files. */
-const AGENT_ICONS = ['troubleshoot', 'hub', 'architecture'];
+const AGENT_ICONS = [
+  'troubleshoot',
+  'hub',
+  'architecture',
+  'verified_user',
+  'database',
+  'account_tree',
+];
 
 @Component({
   selector: 'app-agent-examples',
-  imports: [IconTile, SectionHeading, Terminal],
+  imports: [CodeActions, IconTile, SectionHeading, Terminal],
   host: { id: 'agents-examples', class: 'sfd-section' },
   template: `
     @let t = texts().agents;
@@ -24,10 +32,11 @@ const AGENT_ICONS = ['troubleshoot', 'hub', 'architecture'];
               <app-icon-tile [icon]="icons[$index]" />{{ agent.title }}
             </h3>
             <p class="mb-6">{{ agent.description }}</p>
-            <details class="mb-4" [open]="example.open">
+            <details class="mb-4">
               <summary>{{ t.viewImplementation }}</summary>
               <app-terminal class="mt-4" [name]="example.filename" [code]="example.code" />
             </details>
+            <app-code-actions [filename]="example.filename" [code]="example.code" />
           </article>
         }
       </div>

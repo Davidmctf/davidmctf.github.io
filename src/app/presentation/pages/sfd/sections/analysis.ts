@@ -82,6 +82,7 @@ const ICONS = {
           </figure>
         }
       </div>
+      <p class="mb-6 text-center text-sm text-(--sfd-muted)">{{ t.figuresNote }}</p>
 
       <div class="grid gap-6 lg:grid-cols-2">
         @for (platform of t.platforms; track $index) {

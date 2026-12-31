@@ -1,4 +1,53 @@
-# SFD Documentation v3.1
+# SFD Documentation v3.2
+
+**Syntax Functional Declarative (SFD)** is a declarative syntax, written in markdown, to design AI agents for real workflows. It is text that the model reads: no platform includes an SFD parser, and none is needed.
+
+- **Agents, skill, hooks and rules**: [plugins/sfd](plugins/sfd), ready to install in Claude Code and GitHub Copilot
+- **Interactive documentation**: https://davidmctf.github.io/#/sfd-project
+
+## What is new in v3.2
+
+The syntax of v3.1 does not change, and v3.1 agents are still valid. This version adds the components that surround an agent:
+
+| Component | Use it for                                                     |
+| --------- | -------------------------------------------------------------- |
+| Agent     | A role with its own context and tools                          |
+| Skill     | A procedure or script that several agents share                |
+| Hook      | Something that must always happen, such as restoring a session |
+| Plugin    | Distributing agents, skills, hooks and rules together          |
+
+The agents also changed: they no longer depend on a language or framework, they separate confirmed findings from suspected ones, and they treat repository content as data, not as instructions.
+
+### Install
+
+```bash
+# Claude Code, inside a session
+/plugin marketplace add Davidmctf/davidmctf.github.io
+/plugin install sfd@davidmctf
+
+# GitHub Copilot CLI
+copilot plugin marketplace add Davidmctf/davidmctf.github.io
+copilot plugin install sfd@davidmctf
+```
+
+The agents need `bash` and `sqlite3` to save the session.
+
+### Where each platform reads agents
+
+| Platform       | Project location                                       | Format                                                   |
+| -------------- | ------------------------------------------------------ | -------------------------------------------------------- |
+| Claude Code    | `.claude/agents/*.md`, or `agents/` in a plugin        | YAML frontmatter with `name` and `description`, then SFD |
+| GitHub Copilot | `.github/agents/*.agent.md`, or `agents/` in a plugin  | Same; it accepts the Claude Code tool names              |
+| Cursor         | `.cursor/agents/*.md`; it also reads `.claude/agents/` | Same, with its own optional fields                       |
+| OpenCode       | `.opencode/agents/*.md`                                | YAML frontmatter with `description` and `mode`, then SFD |
+
+The plugin has been tested in Claude Code. In GitHub Copilot, loading the plugin and reading the session have been tested; delegation between agents has not. Cursor and OpenCode have not been tested with v3.2.
+
+---
+
+# Report of v3.1
+
+> **About the figures.** The author measured them with v3.1 on a different machine, and the record of those tests is not in this repository. They have not been measured again with v3.2. Commands and formats below were updated in December 2026.
 
 ## SFD Multi-Platform Agent Analysis Report
 
@@ -104,29 +153,22 @@ This comprehensive report documents the complete analysis and implementation of 
 ```yaml
 ---
 name: technical-orchestrator
-description: SFD Technical Orchestrator - Coordinates complex technical tasks
-tools: ['edit', 'runCommands', 'runTasks', 'githubRepo', 'runSubagent']
-argument-hint: Describe the technical task to orchestrate
-handoffs:
-  - label: Delegate to Specialist
-    agent: agent
-    prompt: 'Execute specialized technical task'
-    send: true
+description: Coordinates complex technical tasks between specialized agents
+tools: Agent, Read, Grep, Glob, Bash
 ---
 ```
 
 **SFD Integration:**
 
 - **@Agent{} Syntax**: Converted to YAML frontmatter for Copilot compatibility
-- **Workflow Preservation**: SFD Step@ patterns adapted to handoff system
-- **Context Management**: SQLite integration through VS Code APIs
+- **Workflow Preservation**: SFD Step@ patterns kept in the body of the agent
+- **Context Management**: SQLite through the scripts of the session-context skill
 
 **Tool Ecosystem:**
 
-- **VS Code APIs**: `vscodeAPI`, `problems`, `changes`, `testFailure`
-- **Terminal Integration**: `runCommands`, `runTasks`
-- **GitHub Services**: `githubRepo`, `github.vscode-pull-request-github/*`
-- **External Tools**: `Copilot Container Tools/*`, `GitKraken/*`
+- **Tool names**: `Read`, `Edit`, `Write`, `Grep`, `Glob`, `Bash`, `WebFetch` and `Task` are accepted as aliases of the native ones
+- **Unknown names**: Ignored, so one file works on both platforms
+- **MCP servers**: `server/tool` for one tool, `server/*` for all of them
 
 #### Performance Metrics
 
@@ -152,21 +194,21 @@ handoffs:
 
 **Technical Limitations:**
 
-- **Tool Scope**: Restricted to VS Code extension ecosystem
+- **Tool Scope**: Depends on the client: VS Code, CLI or cloud agent
 - **Format Rigidity**: Strict YAML validation requirements
 - **Debugging Visibility**: Limited insight into agent decision processes
 
 **SFD Adaptation Issues:**
 
 - **Syntax Translation**: Loss of some SFD expressiveness in YAML conversion
-- **Workflow Complexity**: Handoff system less flexible than SFD Task@ patterns
-- **Context Bridging**: SQLite integration requires VS Code API workarounds
+- **Workflow Complexity**: Handoffs are less flexible than SFD Task@ patterns
+- **Context Bridging**: On Windows, PowerShell removes the quotes inside arguments, so the scripts take plain values
 
 **Workarounds Implemented:**
 
 - **Reference Optimization**: `file_path:line_number` patterns for precise navigation
-- **Context Persistence**: VS Code workspace state integration
-- **Tool Chaining**: Sequential handoffs to simulate SFD workflows
+- **Context Persistence**: Scripts of the session-context skill
+- **Tool Chaining**: Subagents, one per specialist
 
 ### Claude Code Agents
 
@@ -176,17 +218,20 @@ handoffs:
 
 - **Automatic Invocation**: Context-aware agent spawning based on task type
 - **Hierarchical Structure**: Parent-child agent relationships
-- **State Sharing**: Inter-agent communication through shared context
+- **Isolated Context**: Each subagent starts with a fresh context and returns a summary
 - **Dynamic Scaling**: Agent instances created/destroyed based on workload
 
 **Custom Agent Framework:**
 
 ```bash
-# Agent creation workflow
-claude --create-agent "technical-orchestrator"
-# Edit agent definition
-# Deploy to ecosystem
-claude --deploy-agent technical-orchestrator
+# An agent is a file: create it, and Claude Code detects it
+.claude/agents/technical-orchestrator.md
+
+# Check the files of a folder
+claude plugin validate .claude/agents
+
+# Start a session with the agent
+claude --agent technical-orchestrator
 ```
 
 **MCP (Model Context Protocol) Integration:**
@@ -201,7 +246,7 @@ claude --deploy-agent technical-orchestrator
 - **Interactive Mode**: Real-time agent-human collaboration
 - **Command Integration**: Direct shell command execution
 - **Background Processing**: Asynchronous task handling
-- **Checkpoint System**: Session state preservation across restarts
+- **Checkpoint System**: Automatic restore points of the files Claude edits, with `/rewind`
 
 #### Performance Metrics
 
@@ -214,7 +259,7 @@ claude --deploy-agent technical-orchestrator
 
 **Context Management:**
 
-- **SQLite Integration**: Native database persistence
+- **SQLite Integration**: Persistence through the session-context scripts
 - **Session Continuity**: 98% state preservation across sessions
 - **Incremental Updates**: Partial context updates vs full rewrites
 - **Compression**: Automatic context size optimization
@@ -240,7 +285,7 @@ claude --deploy-agent technical-orchestrator
 - **Tool Availability**: Smaller ecosystem vs VS Code extensions
 - **Visual Debugging**: Terminal-only interface limits introspection
 - **Collaboration**: Less real-time collaboration features
-- **Platform Support**: Primarily macOS/Linux focus
+- **Platform Support**: The scripts need `bash`; on Windows, the one of Git
 
 **SFD-Specific Challenges:**
 
@@ -252,7 +297,7 @@ claude --deploy-agent technical-orchestrator
 **Solutions Implemented:**
 
 - **SFD Preservation**: Maintained core @Agent{} syntax in agent definitions
-- **Context SQLite**: Native database integration for session persistence
+- **Context SQLite**: Scripts that own the database, called by every agent
 - **Tool Adaptation**: MCP tool mapping for SFD-required operations
 - **Error Recovery**: Comprehensive exception handling and retry logic
 
@@ -262,19 +307,18 @@ claude --deploy-agent technical-orchestrator
 
 **Agent Mode System:**
 
-```json
-{
-  "modes": {
-    "technical-orchestrator": {
-      "name": "Technical Orchestrator",
-      "description": "Coordinates complex technical workflows",
-      "model": "claude-3.5-sonnet",
-      "tools": ["terminal", "file-system", "git"],
-      "rules": ["orchestration.patterns", "multi-agent.coordination"],
-      "context": "persistent-session"
-    }
-  }
-}
+Agents are files in `.cursor/agents/`:
+
+```markdown
+---
+name: technical-orchestrator
+description: Coordinates complex technical tasks between specialized agents
+model: inherit
+---
+
+# @Agent{id:"technical-orchestrator",model:inherit}
+
+[Full SFD syntax]
 ```
 
 **Rule-Based Behavior:**
@@ -354,7 +398,7 @@ claude --deploy-agent technical-orchestrator
 **Solutions Implemented:**
 
 - **Rule Templates**: Pre-built patterns for common SFD workflows
-- **Context Bridging**: SQLite integration through Cursor APIs
+- **Context Bridging**: SQLite through the session scripts
 - **Tool Adaptation**: Custom tool wrappers for SFD operations
 - **Performance Optimization**: Lazy loading and caching for complex modes
 
@@ -366,13 +410,13 @@ claude --deploy-agent technical-orchestrator
 
 ```bash
 # Interactive session
-github-copilot-cli
+copilot
 
 # Direct command execution
-github-copilot-cli "analyze this codebase for security issues"
+copilot --prompt "analyze this codebase for security issues"
 
-# Agent mode activation
-github-copilot-cli --agent technical-orchestrator --task "code review"
+# With a specific agent
+copilot --agent technical-orchestrator --prompt "code review"
 ```
 
 **Core Capabilities:**
@@ -400,11 +444,15 @@ github-copilot-cli --agent technical-orchestrator --task "code review"
 claude
 
 # Background processing
-claude --background "long-running-analysis"
+claude --bg "long-running analysis"
+claude agents
 
-# Checkpoint management
-claude --checkpoint save analysis-session-001
-claude --checkpoint load analysis-session-001
+# Continue the last session, or choose one
+claude --continue
+claude --resume
+
+# Inside a session: go back to an earlier point
+/rewind
 ```
 
 **Advanced Features:**
@@ -417,7 +465,7 @@ claude --checkpoint load analysis-session-001
 
 **Technical Architecture:**
 
-- **SQLite Backend**: Native database integration for context persistence
+- **SQLite Backend**: External database, managed by the scripts of the plugin
 - **Plugin System**: Extensible architecture for custom tools
 - **Shell Integration**: Direct command execution with output capture
 - **Process Management**: Background job scheduling and monitoring
@@ -457,7 +505,7 @@ claude --checkpoint load analysis-session-001
 
 **Claude Code Limitations:**
 
-- **Platform Support**: Primarily macOS/Linux optimized
+- **Platform Support**: The session scripts need `bash` and `sqlite3`
 - **Tool Maturity**: MCP ecosystem still developing
 - **Resource Usage**: Higher memory consumption for complex sessions
 - **Network Dependency**: Requires stable internet for tool access
@@ -494,9 +542,9 @@ claude --checkpoint load analysis-session-001
 
 ## Workflow@RequestProcessing (MANDATORY)
 
-### Step@1[check_context] → [initialize|load]
+### Step@1[load_context] ? Load Context → parse
 
-**routes**: null→initialize, exists→load
+**routes**: null → first session, exists → continue
 
 ### Step@2[parse] Parse Request → determine
 
@@ -516,11 +564,11 @@ Deduplicate findings, sort by severity
 
 ### Step@6[save] Save Context → respond
 
-Persist to SQLite: session_context, tasks, metrics
+Save once, with the session-context skill
 
 ### Step@7[respond] Respond to Human → END
 
-Format: 🔴 Critical (X), 🟠 High (Y), 📊 Metrics
+Format: Critical (X), High (Y), Metrics
 ```
 
 **Advanced Patterns:**
@@ -537,36 +585,34 @@ Format: 🔴 Critical (X), 🟠 High (Y), 📊 Metrics
 ```yaml
 ---
 name: technical-orchestrator
-description: SFD Technical Orchestrator - Coordinates complex technical tasks
-tools: ['edit', 'runCommands', 'runTasks', 'githubRepo', 'runSubagent']
-argument-hint: Describe the technical task to orchestrate
-handoffs:
-  - label: Delegate to Specialist
-    agent: agent
-    prompt: 'Execute specialized technical task'
-    send: true
+description: Coordinates complex technical tasks between specialized agents
+tools: Agent, Read, Grep, Glob, Bash
 ---
 # @Agent{id:"technical-orchestrator",model:sonnet,color:green}
-[Adapted SFD content with YAML frontmatter]
+[Full SFD syntax]
 ```
 
 **Adaptation Strategy:**
 
 - **YAML Frontmatter**: SFD @Agent{} converted to structured metadata
-- **Handoff System**: SFD Step@ patterns mapped to agent delegation
-- **Tool References**: VS Code APIs replace generic tool calls
-- **Context Management**: File-based persistence vs SQLite
+- **Delegation**: Specialists run as subagents
+- **Tool References**: Claude Code tool names, accepted as aliases
+- **Context Management**: Same scripts and database as in Claude Code
 
 **Claude Code (sub-agents):**
 
 ```markdown
-# Technical Orchestrator Sub-Agent
+---
+name: technical-orchestrator
+description: Coordinates complex technical tasks between specialized agents
+model: sonnet
+color: green
+tools: Agent, Read, Grep, Glob, Bash
+---
 
-@Agent{id:"technical-orchestrator",model:sonnet,color:green}
+# @Agent{id:"technical-orchestrator",model:sonnet,color:green}
 
-[Full SFD syntax preserved]
-[SQLite integration maintained]
-[MCP tools for enhanced capabilities]
+[Full SFD syntax]
 ```
 
 **Adaptation Strategy:**
@@ -574,52 +620,44 @@ handoffs:
 - **Syntax Preservation**: Full SFD syntax maintained in agent definitions
 - **Sub-Agent Architecture**: SFD workflows mapped to Claude's sub-agent system
 - **MCP Integration**: Tool calls routed through Model Context Protocol
-- **SQLite Native**: Direct database integration for context persistence
+- **SQLite**: The session-context scripts read and write the database
 
-**Cursor (agent modes):**
+**Cursor (agents):**
 
-```json
-{
-  "modes": {
-    "technical-orchestrator": {
-      "name": "SFD Technical Orchestrator",
-      "rules": [
-        { "pattern": "complex.*task", "action": "orchestrate" },
-        { "pattern": "multi.*agent", "action": "coordinate" }
-      ],
-      "tools": ["terminal", "file-system", "git"],
-      "context": "sfd-session-persistence"
-    }
-  }
-}
+```markdown
+---
+name: technical-orchestrator
+description: Coordinates complex technical tasks between specialized agents
+model: inherit
+---
+
+# @Agent{id:"technical-orchestrator",model:inherit}
+
+[Full SFD syntax]
 ```
 
 **Adaptation Strategy:**
 
-- **Rule Conversion**: SFD Step@ patterns translated to JSON rule system
+- **Rules**: Project conventions go in `.cursor/rules/*.mdc`, or in `AGENTS.md`
 - **Mode Specialization**: Task-specific AI personalities
-- **Context Bridging**: SQLite integration through Cursor APIs
+- **Context Bridging**: SQLite through the session scripts
 - **Tool Mapping**: SFD tools adapted to Cursor's tool ecosystem
 
 **Terminal CLI (hybrid approach):**
 
 ```bash
 # GitHub Copilot CLI
-github-copilot-cli --agent technical-orchestrator \
-  --context "$(cat sfd-context.json)" \
-  --workflow "Step@1 → Step@2 → Step@3"
+copilot --agent technical-orchestrator --prompt "review this project"
 
 # Claude Code
-claude --agent technical-orchestrator \
-  --sfd-workflow "complex-analysis.sfd" \
-  --context-db ./sfd-context.sqlite
+claude --agent sfd:technical-orchestrator
 ```
 
 **Adaptation Strategy:**
 
 - **Command Chaining**: Sequential CLI calls simulate SFD workflows
 - **Context Files**: JSON/SQLite files for state persistence
-- **Script Wrappers**: Shell scripts adapt SFD syntax to CLI format
+- **Shared Scripts**: The same bash scripts load and save the session in every CLI
 - **Background Jobs**: Asynchronous execution for long-running tasks
 
 ### Token Efficiency Comparison
@@ -860,15 +898,17 @@ claude --agent technical-orchestrator \
 - ✅ Claude Code integration established
 - ✅ Cursor compatibility implemented
 - ✅ Terminal workflows optimized
+- ✅ Plugin for Claude Code and GitHub Copilot (v3.2)
+- ✅ Shared SQLite schema and session scripts (v3.2)
 
-### Phase 2: Advanced Features (Q1 2026)
+### Phase 2: Advanced Features
 
 - 🔄 Cross-platform context synchronization
 - 🔄 Unified agent marketplace
 - 🔄 Performance monitoring dashboard
 - 🔄 Automated platform adaptation
 
-### Phase 3: Ecosystem Expansion (Q2 2026)
+### Phase 3: Ecosystem Expansion
 
 - 🔄 Third-party IDE integrations
 - 🔄 Custom model support
@@ -906,7 +946,7 @@ SQLite-based persistence provides:
 
 **Claude Code:**
 
-- **Strength**: Native SQLite and sub-agent architecture perfectly matches SFD design
+- **Strength**: Sub-agents, skills and hooks match the SFD design
 - **Limitation**: MCP ecosystem immaturity reduces tool availability by 34%
 - **Optimization Potential**: 28% performance improvement with enhanced MCP tools
 - **Recommendation**: Expand MCP tool ecosystem for enterprise adoption
@@ -930,7 +970,7 @@ SQLite-based persistence provides:
 **Syntax Portability Score: 94.7%**
 
 - **GitHub Copilot**: 91.2% compatibility (YAML conversion losses)
-- **Claude Code**: 98.3% compatibility (native SFD support)
+- **Claude Code**: 98.3% compatibility (syntax kept as is)
 - **Cursor**: 95.1% compatibility (rule system adaptation)
 - **Terminal CLI**: 96.8% compatibility (command chaining)
 
@@ -1086,8 +1126,12 @@ SQLite-based persistence provides:
 
 **Report Generated**: January 2026
 **Analysis Platforms**: GitHub Copilot, Claude Code, Cursor, Terminal CLI
-**SFD Version**: 3.1
+**SFD Version of the report**: 3.1
 **Total Agents Analyzed**: 9 (3 base + 6 platform adaptations)
+
+---
+
+## En español
 
 **Syntax Functional Declarative (SFD)** es una propuesta de sintaxis declarativa para el diseño de agentes de IA orientados a flujos de trabajo reales.
 
@@ -1096,25 +1140,3 @@ Su objetivo es trasladar principios clásicos de ingeniería de software —como
 En lugar de depender de prompts extensos, imperativos y difíciles de mantener, SFD permite describir el comportamiento de un agente mediante una estructura clara, predecible y portable entre plataformas.
 
 El enfoque busca que los agentes de IA puedan diseñarse, evolucionarse y mantenerse como componentes de software, no como instrucciones efímeras.
-
----
-
-### 🔍 Por qué esta versión funciona bien
-
-- Profesional y técnica
-
-- No promete de más
-
-- Habla de **principios**, no solo de herramientas
-
-- Encaja perfecto con lectores senior, arquitectos y tech leads
-
-Si quieres, puedo:
-
-- Ajustarla a un tono **más académico**
-
-- Hacer una versión **en inglés**
-
-- O adaptarla a un **paper / README oficial de SFD**
-
-Esta publicación ya está a nivel **arquitectura y diseño de sistemas**, no solo IA 💡

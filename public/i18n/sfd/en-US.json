@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "SFD Documentation v3.1",
+    "title": "SFD Documentation v3.2",
     "subtitle": "Syntax Functional Declarative - Language for multi-platform AI agents",
     "start": "Start with the example",
     "stats": [
@@ -156,7 +156,8 @@
     ],
     "tokenReductionChart": "Bar chart: token reduction. The figures are the same as in the card of each platform.",
     "contextContinuityChart": "Bar chart: context continuity. The figures are the same as in the card of each platform.",
-    "rangeNote": "The lighter part shows the range of the figure."
+    "rangeNote": "The lighter part shows the range of the figure.",
+    "figuresNote": "Figures measured by the author with version 3.1."
   },
   "dictionary": {
     "title": "SFD Dictionary",
@@ -264,22 +265,23 @@
   },
   "technicalDocs": {
     "title": "SFD Technical Documentation",
-    "specificationTitle": "Technical Specification v3.1",
+    "specificationTitle": "Technical Specification v3.2",
     "versionLabel": "Version",
-    "version": "3.1",
+    "version": "3.2",
     "releaseDateLabel": "Release",
-    "releaseDate": "January 2026",
+    "releaseDate": "December 2026",
     "compatibilityLabel": "Compatibility",
     "featuresTitle": "Key Features",
     "features": [
       "Declarative markdown syntax",
       "Automatic multi-agent coordination",
-      "Native SQLite persistence",
+      "Session persistence in SQLite",
       "Bash/python/sqlite3 command execution",
       "35-45% token optimization",
       "95-98% context continuity",
       "Mixed team support",
-      "Automatic syntax validation"
+      "Automatic syntax validation",
+      "Skills, hooks and plugins (new in 3.2)"
     ],
     "architectureTitle": "System Architecture",
     "technologiesLabel": "Technologies:",
@@ -322,27 +324,27 @@
       },
       {
         "title": "2. Binding Rules",
-        "description": "Rules that bind agent actions to fixed standards, such as reading CLAUDE.md before operating, maintaining state in SQLite and using batch operations for multiple edits.",
+        "description": "Rules that bind agent actions to fixed standards, such as reading AGENTS.md or CLAUDE.md before operating, maintaining state in SQLite and grouping independent edits in one step.",
         "reason": "<b>Justification:</b> These rules prevent inconsistencies between agents and platforms. For example, R7 (DbFirst) ensures that conversation context never exceeds persistent state, maintaining system integrity."
       },
       {
         "title": "3. Database Schema",
-        "description": "SQLite database schema with tables for session context and notes, optimized for traceability and agent persistence.",
+        "description": "SQLite tables for session context and notes. Only the scripts of the session-context skill use them; no agent writes SQL by hand.",
         "reason": "<b>Justification:</b> Provides a standardized structure to store and retrieve information between sessions, facilitating auditing and state recovery. Including timestamps and primary keys ensures data integrity."
       },
       {
         "title": "4. Instruction File Structure",
-        "description": "Defines the structure of instruction files such as copilot-instructions.md, separating universal rules (lines 1-72) from project-specific configurations.",
+        "description": "Defines the structure of the instruction files (AGENTS.md or CLAUDE.md): universal rules go before the 'NOTE (IMPORTANT)' marker and project-specific content after it.",
         "reason": "<b>Justification:</b> Maintains clarity and avoids conflicts between global and local rules. The 'NOTE (IMPORTANT)' marker indicates the limit, allowing independent evolution of each section."
       },
       {
         "title": "5. Task Protocol",
-        "description": "7-step protocol for executing tasks: load universal rules, read CLAUDE.md, query SQLite, parse request, validate, execute in batch and update database.",
+        "description": "7-step protocol for executing tasks: load universal rules, read AGENTS.md or CLAUDE.md, load the session, parse request, validate, execute in batch and save the session.",
         "reason": "<b>Justification:</b> Standardizes the life cycle of each task, ensuring all decisions are based on updated data and recorded for auditing. This improves predictability and reduces risks of incomplete operations."
       },
       {
         "title": "6. Precedence",
-        "description": "Source hierarchy: universal-rules.md has maximum priority, followed by CLAUDE.md, copilot-instructions.md, context.sqlite and finally the user request.",
+        "description": "Source hierarchy: universal-rules.md has maximum priority, followed by AGENTS.md or CLAUDE.md, context.sqlite and finally the user request.",
         "reason": "<b>Justification:</b> Establishes a clear chain of authority to resolve conflicts. Universal rules are immutable to guarantee global consistency, while local sources allow specific adaptations."
       },
       {
@@ -352,17 +354,23 @@
       }
     ],
     "fullTitle": "Complete Universal Rules",
-    "fullDescription": "Below is the complete content of the universal-agent-rules.md file.",
+    "fullDescription": "Below is the complete content of the universal-rules.md file.",
     "download": "Download Universal Agent Rules (md)",
     "copy": "Copy to Clipboard"
   },
   "config": {
     "title": "Agent Configuration",
-    "intro": "Generic configuration files for any project using SFD system. Copy these files to your project root and adjust according to your tech stack.",
+    "intro": "Install the plugin to have the agents, the skill, the hooks and the rules in any project. Then only adjust AGENTS.md according to your tech stack.",
     "viewCode": "View full code",
+    "install": {
+      "title": "Install the plugin",
+      "description": "The same package is made for Claude Code and GitHub Copilot. It installs from the public repository of this portfolio.",
+      "clients": ["Claude Code", "GitHub Copilot CLI"],
+      "requirements": "It needs bash and sqlite3. Without sqlite3 the agents work, but do not save the session."
+    },
     "directory": {
       "title": "Directory Structure",
-      "description": "File and folder architecture necessary for SFD agent configuration in any project."
+      "description": "Your project only needs AGENTS.md. The agents create context.sqlite when they save the first session; keep it out of git. Everything else comes in the plugin."
     },
     "files": [
       {
@@ -376,19 +384,29 @@
         "reason": "<b>Justification:</b> Defines build/lint/test commands, code styles, naming conventions and project-specific paths."
       },
       {
-        "title": "3. Example: .vscode/agents/fullstack-code-analyzer.md",
+        "title": "3. Example: agents/fullstack-code-analyzer.agent.md",
         "description": "Code analysis specialized agent definition file. Reusable example.",
         "reason": "<b>Justification:</b> Each agent defines its workflow, metrics and execution steps. Fully reusable between projects."
       },
       {
         "title": "4. Database: SQLite Schema",
-        "description": "Database schema for context persistence. Create file .vscode/context.sqlite.",
+        "description": "Database schema for context persistence. The plugin creates the file .claude/context.sqlite for you.",
         "reason": "<b>Justification:</b> SQLite provides session persistence, notes and work context for continuity between interactions."
       },
       {
         "title": "5. Minimum Configuration Required",
-        "description": "Only 2 adjustments needed: Tech stack at the beginning and project paths. The agent detects everything else automatically.",
-        "reason": "<b>Justification:</b> The agent reads stack from the first line of AGENTS.md and adjusts commands, styles and conventions automatically. Configuration reduces to stack + paths."
+        "description": "Only 2 adjustments needed: tech stack at the beginning and project paths. The agents look for anything you leave out in the repository.",
+        "reason": "<b>Justification:</b> The agents read the stack at the beginning of AGENTS.md and follow the commands, styles and conventions you set. Configuration reduces to stack + paths."
+      },
+      {
+        "title": "6. Skill: session-context",
+        "description": "Loads and saves the session with scripts. All the agents share it.",
+        "reason": "<b>Justification:</b> A procedure that several agents use is written only once. The scripts handle the path, the quotes and the locks of the database."
+      },
+      {
+        "title": "7. Hooks: hooks.json",
+        "description": "At startup, it restores the last saved session and gives each agent the path of the scripts.",
+        "reason": "<b>Justification:</b> A written rule depends on the model remembering it. A hook always runs."
       }
     ]
   },
@@ -407,6 +425,18 @@
       {
         "title": "SFD Agent Architect",
         "description": "Architect specialized in SFD agent design and validation"
+      },
+      {
+        "title": "Security Auditor",
+        "description": "Security reviewer: authentication, injection, secrets and dependencies, with CWE and OWASP"
+      },
+      {
+        "title": "Database Architect",
+        "description": "Specialist in schemas, migrations, queries and indexes; proposes changes as text"
+      },
+      {
+        "title": "Architecture Validator",
+        "description": "Compares the code with the architecture that the project itself documents"
       }
     ]
   },

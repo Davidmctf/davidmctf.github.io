@@ -10,6 +10,7 @@ import { PLATFORMS } from './platforms';
 import {
   AGENT_EXAMPLES,
   CONFIG_FILES,
+  INSTALL_COMMANDS,
   INTRO_EXAMPLE,
   PATTERN_EXAMPLES,
   UNIVERSAL_RULES,
@@ -136,7 +137,15 @@ describe('SFD page', () => {
       filename = this.download;
     });
     button('app-universal-rules', es.rules.download).click();
-    expect(filename).toBe('universal-agent-rules.md');
+    expect(filename).toBe('universal-rules.md');
+  });
+
+  it('shows the real files of the plugin', () => {
+    expect(UNIVERSAL_RULES[0]).toMatch(/^## EXECUTION WORKFLOW/);
+    expect(UNIVERSAL_RULES.at(-1)).toContain('FORCED AND OBLIGATORY');
+    for (const { filename, code } of AGENT_EXAMPLES) {
+      expect(code).toMatch(new RegExp(`^---\\nname: ${filename.replace('.agent.md', '')}\\n`));
+    }
   });
 
   it('has the same shape in both languages, and a text for every sample', () => {
@@ -147,6 +156,7 @@ describe('SFD page', () => {
     expect(paths(en)).toEqual(paths(es));
     expect(es.rules.sections).toHaveLength(UNIVERSAL_RULES.length);
     expect(es.config.files).toHaveLength(CONFIG_FILES.length);
+    expect(es.config.install.clients).toHaveLength(INSTALL_COMMANDS.length);
     expect(es.agents.items).toHaveLength(AGENT_EXAMPLES.length);
     expect(es.dictionary.patterns).toHaveLength(PATTERN_EXAMPLES.length);
     expect(es.analysis.platforms).toHaveLength(PLATFORMS.length);

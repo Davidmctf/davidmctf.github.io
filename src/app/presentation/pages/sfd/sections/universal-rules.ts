@@ -44,11 +44,11 @@ const RULE_ICONS = [
         <div class="pt-6">
           <h3 class="mb-4 text-xl">{{ t.fullTitle }}</h3>
           <p class="mb-4">{{ t.fullDescription }}</p>
-          <app-terminal name="universal-agent-rules.md" [code]="fullRules" [small]="true" />
+          <app-terminal name="universal-rules.md" [code]="fullRules" [small]="true" />
         </div>
         <app-code-actions
           class="justify-center pt-2"
-          filename="universal-agent-rules.md"
+          filename="universal-rules.md"
           [code]="fullRules"
           [downloadLabel]="t.download"
           [copyLabel]="t.copy"
