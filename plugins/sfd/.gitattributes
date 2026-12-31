@@ -1,0 +1,2 @@
+# Bash fails on CRLF, and git on Windows would add it on checkout
+*.sh text eol=lf

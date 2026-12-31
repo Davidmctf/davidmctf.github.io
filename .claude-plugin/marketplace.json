@@ -1,0 +1,12 @@
+{
+  "name": "davidmctf",
+  "owner": { "name": "David Muñoz Cruz" },
+  "description": "Plugins by David Muñoz Cruz for Claude Code and GitHub Copilot.",
+  "plugins": [
+    {
+      "name": "sfd",
+      "source": "./plugins/sfd",
+      "description": "Six language-agnostic agents written in SFD (Syntax Functional Declarative), with session memory in SQLite."
+    }
+  ]
+}

@@ -57,6 +57,10 @@ Each route's `title` is a key of `meta` in the translation files; `PageMetaStrat
 
 `src/assets/material-symbols.woff2` holds only the icons in use (the full font is 4 MB). `scripts/icon-font.mjs` generates it from the icon names it finds in `src/app`, so names must be written whole, never built by concatenation. After adding an icon while the dev server runs, run `pnpm icons`; commit the generated files. Only the brand icons (`fa-brands`) of Font Awesome are loaded.
 
+### SFD plugin
+
+`plugins/sfd/` is a plugin for Claude Code and GitHub Copilot, not part of the Angular app; `.claude-plugin/marketplace.json` publishes it from this repository. Its `agents/*.agent.md` are the source of the agents in `../.claude/agents`, which differ only in the path of the session scripts. After a change, run `claude plugin validate plugins/sfd` and raise `version` in `plugin.json`, or installed copies do not update.
+
 ### Theming
 
 - Dark mode is the `app-dark` class on `<html>`. Three places must agree on it: `darkModeSelector` in `prime-ng.config.ts`, `@custom-variant dark` in `styles.css`, and `ThemeService`.
