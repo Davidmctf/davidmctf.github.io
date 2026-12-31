@@ -5,6 +5,8 @@
     "ng": "ng",
     "start": "pnpm icons && ng serve",
     "build": "pnpm icons && ng build",
+    "build:github": "pnpm icons && ng build --base-href=/",
+    "deploy": "pnpm run build:github && pnpm dlx angular-cli-ghpages --dir=dist/portafolio/browser --no-silent",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "icons": "node scripts/icon-font.mjs",
